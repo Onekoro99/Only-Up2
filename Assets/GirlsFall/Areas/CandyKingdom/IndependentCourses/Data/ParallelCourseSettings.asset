@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91370993e21f9c428c2830f05bbd885, type: 3}
+  m_Name: ParallelCourseSettings
+  m_EditorClassIdentifier: Assembly-CSharp::GirlsFall.ParallelCourses.ParallelCourseSettings
+  startB: {x: -350, y: 0, z: 10}
+  startC: {x: 200, y: 0, z: -130}
+  startD: {x: -15, y: 0, z: 230}
+  platformWidth: 2.8
+  platformGap: 0.8
+  lengthB: 1
+  lengthC: 1
+  lengthD: 1
+  timingTolerance: 0.15
+  baselineStageSeconds:
+  - 174.06
+  - 210.7
+  - 331.13998
+  - 283.18
+  - 337.12
+  - 237.09999

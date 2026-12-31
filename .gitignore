@@ -107,3 +107,20 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+
+# Girls Fall: ローカル専用の作業用バックアップと検証時の撮影・記録（ゲームの再現には不要）
+# 追跡済みのファイルには影響しない
+/Backups/
+/Backups_Scenes/
+/Captures/
+/Assets/GirlsFall/Backups/
+/Assets/GirlsFall/Backups.meta
+/Assets/GirlsFall/Areas/CandyKingdom/MysteryTower/Backups/
+/Assets/GirlsFall/Areas/CandyKingdom/MysteryTower/Backups.meta
+/ArtSource/**/Before*.blend
+/ArtSource/**/BeforeFinalVerification_*/
+
+# Unityのクラッシュ復旧用シーン
+/Assets/_Recovery/
+/Assets/_Recovery.meta

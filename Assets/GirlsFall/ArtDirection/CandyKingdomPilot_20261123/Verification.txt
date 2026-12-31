@@ -1,0 +1,10 @@
+Original Collider comparison: 3405 / 3405, changed 0 (shape, transform, enabled, trigger).
+Added decoration Collider: 0
+Added Renderer: 632
+Added visible-model triangle indices (all instances): 859248
+Shared materials: 11 new + 5 reused
+New Blender models: 18
+Gameplay smoke test: jump, landing, dash 7m/s passed
+A to M0: 47 of 47 sections passed without dash, 1 ledge climb
+Full S1-S2 and 360-degree camera/manual visual readability: unverified
+GPU frame-time and target-hardware FPS: unverified

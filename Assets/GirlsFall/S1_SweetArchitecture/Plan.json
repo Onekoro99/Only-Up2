@@ -1,0 +1,951 @@
+{
+  "rooms": [
+    {
+      "id": "M8",
+      "x0": -249,
+      "x1": -232,
+      "z0": -216,
+      "z1": -191,
+      "floor": 38,
+      "eave": 49,
+      "frontx": -240,
+      "fronty": 38,
+      "backx": -241.5,
+      "backy": 45,
+      "flavor": "Wafer"
+    },
+    {
+      "id": "M9",
+      "x0": -258,
+      "x1": -237,
+      "z0": -182,
+      "z1": -154,
+      "floor": 45,
+      "eave": 57,
+      "frontx": -241.5,
+      "fronty": 45,
+      "backx": -248,
+      "backy": 52,
+      "flavor": "Berry"
+    },
+    {
+      "id": "M10",
+      "x0": -274,
+      "x1": -244,
+      "z0": -145,
+      "z1": -120,
+      "floor": 52,
+      "eave": 64,
+      "frontx": -248,
+      "fronty": 52,
+      "backx": -268,
+      "backy": 59.3,
+      "flavor": "Biscuit"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "A00_M7_Existing",
+      "top": [
+        -240,
+        38,
+        -225.2
+      ],
+      "size": [
+        9,
+        0.5,
+        7.1
+      ],
+      "mode": "walk",
+      "skin": "existing",
+      "room": "M8"
+    },
+    {
+      "id": "A01_WaferEntry",
+      "top": [
+        -240,
+        38,
+        -218.6
+      ],
+      "size": [
+        3.4,
+        0.5,
+        6
+      ],
+      "mode": "walk",
+      "skin": "WaferBridge",
+      "room": "M8"
+    },
+    {
+      "id": "A02_Floor",
+      "top": [
+        -240,
+        38,
+        -213.5
+      ],
+      "size": [
+        5,
+        0.5,
+        4
+      ],
+      "mode": "walk",
+      "skin": "floor",
+      "room": "M8"
+    },
+    {
+      "id": "A03_Cake",
+      "top": [
+        -240,
+        38.7,
+        -210
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M8"
+    },
+    {
+      "id": "A04_ClimbBookcase",
+      "top": [
+        -240,
+        40.3,
+        -206.5
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M8"
+    },
+    {
+      "id": "A05_MacaronGallery",
+      "top": [
+        -236.5,
+        41,
+        -204
+      ],
+      "size": [
+        4,
+        0.5,
+        4
+      ],
+      "mode": "jump",
+      "skin": "MacaronLanding",
+      "room": "M8"
+    },
+    {
+      "id": "A06_Overlook",
+      "top": [
+        -236.5,
+        41,
+        -199.7
+      ],
+      "size": [
+        3.2,
+        0.5,
+        5
+      ],
+      "mode": "walk",
+      "skin": "WaferBridge",
+      "room": "M8"
+    },
+    {
+      "id": "A07_DescendingBeam",
+      "top": [
+        -240.5,
+        40.5,
+        -199.7
+      ],
+      "size": [
+        5,
+        0.5,
+        2.8
+      ],
+      "mode": "drop",
+      "skin": "ChocolateBeam",
+      "room": "M8"
+    },
+    {
+      "id": "A08_WallShelf",
+      "top": [
+        -245,
+        41.2,
+        -199.7
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M8"
+    },
+    {
+      "id": "A09_ClimbShelf",
+      "top": [
+        -245,
+        42.8,
+        -196.3
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M8"
+    },
+    {
+      "id": "A10_Cushion",
+      "top": [
+        -241.5,
+        43.5,
+        -194
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3
+      ],
+      "mode": "jump",
+      "skin": "MacaronLanding",
+      "room": "M8"
+    },
+    {
+      "id": "A11_WindowExit",
+      "top": [
+        -241.5,
+        45,
+        -190.2
+      ],
+      "size": [
+        5,
+        0.5,
+        5
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M8"
+    },
+    {
+      "id": "AB_WaferBridge",
+      "top": [
+        -241.5,
+        45,
+        -186.9
+      ],
+      "size": [
+        3.2,
+        0.5,
+        1.6
+      ],
+      "mode": "walk",
+      "skin": "WaferBridge",
+      "room": "M8"
+    },
+    {
+      "id": "B00_Entry",
+      "top": [
+        -241.5,
+        45,
+        -182.9
+      ],
+      "size": [
+        4,
+        0.5,
+        5
+      ],
+      "mode": "jump",
+      "skin": "WaferBridge",
+      "room": "M9"
+    },
+    {
+      "id": "B01_Gallery",
+      "top": [
+        -241.5,
+        45,
+        -178.5
+      ],
+      "size": [
+        4,
+        0.5,
+        4
+      ],
+      "mode": "walk",
+      "skin": "floor",
+      "room": "M9"
+    },
+    {
+      "id": "B02_Cake",
+      "top": [
+        -245,
+        45.7,
+        -176.8
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M9"
+    },
+    {
+      "id": "B03_Shelf",
+      "top": [
+        -249,
+        46.4,
+        -175
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M9"
+    },
+    {
+      "id": "B04_Climb",
+      "top": [
+        -249,
+        48,
+        -171.5
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M9"
+    },
+    {
+      "id": "B05_Beam",
+      "top": [
+        -245,
+        48,
+        -170
+      ],
+      "size": [
+        5,
+        0.5,
+        3
+      ],
+      "mode": "jump",
+      "skin": "ChocolateBeam",
+      "room": "M9"
+    },
+    {
+      "id": "B06_DescendingGallery",
+      "top": [
+        -242,
+        47.5,
+        -166
+      ],
+      "size": [
+        3.2,
+        0.5,
+        5
+      ],
+      "mode": "drop",
+      "skin": "WaferBridge",
+      "room": "M9"
+    },
+    {
+      "id": "B07_Cake",
+      "top": [
+        -246.2,
+        48.2,
+        -163.7
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M9"
+    },
+    {
+      "id": "B08_Climb",
+      "top": [
+        -246.2,
+        49.8,
+        -160.1
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M9"
+    },
+    {
+      "id": "B09_Cushion",
+      "top": [
+        -248,
+        50.5,
+        -157
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "MacaronLanding",
+      "room": "M9"
+    },
+    {
+      "id": "B10_WindowExit",
+      "top": [
+        -248,
+        52,
+        -153.2
+      ],
+      "size": [
+        6.5,
+        0.5,
+        5.6
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M9"
+    },
+    {
+      "id": "C00_Entry",
+      "top": [
+        -248,
+        52,
+        -146.3
+      ],
+      "size": [
+        5.7,
+        0.5,
+        5.4
+      ],
+      "mode": "jump",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "C01_Floor",
+      "top": [
+        -248,
+        52,
+        -142.2
+      ],
+      "size": [
+        4,
+        0.5,
+        4
+      ],
+      "mode": "walk",
+      "skin": "floor",
+      "room": "M10"
+    },
+    {
+      "id": "C02_Cake",
+      "top": [
+        -251.4,
+        52.7,
+        -139.8
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M10"
+    },
+    {
+      "id": "C03_ClimbShelf",
+      "top": [
+        -255,
+        54.3,
+        -139.8
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M10"
+    },
+    {
+      "id": "C04_Cake",
+      "top": [
+        -258,
+        55,
+        -137.2
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M10"
+    },
+    {
+      "id": "C05_Gallery",
+      "top": [
+        -262,
+        55,
+        -135
+      ],
+      "size": [
+        5,
+        0.5,
+        3
+      ],
+      "mode": "jump",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "C06_DownBeam",
+      "top": [
+        -265.8,
+        54.5,
+        -135
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "drop",
+      "skin": "ChocolateBeam",
+      "room": "M10"
+    },
+    {
+      "id": "C07_Cake",
+      "top": [
+        -268,
+        55.2,
+        -132
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M10"
+    },
+    {
+      "id": "C08_Climb",
+      "top": [
+        -268,
+        56.8,
+        -128.5
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M10"
+    },
+    {
+      "id": "C09_Cushion",
+      "top": [
+        -268,
+        57.6,
+        -125
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "MacaronLanding",
+      "room": "M10"
+    },
+    {
+      "id": "C10_ClimbAttic",
+      "top": [
+        -268,
+        59.3,
+        -121.4
+      ],
+      "size": [
+        4,
+        0.5,
+        4
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M10"
+    },
+    {
+      "id": "C11_WaferWindow",
+      "top": [
+        -268,
+        59.3,
+        -118.2
+      ],
+      "size": [
+        3.2,
+        0.5,
+        2.8
+      ],
+      "mode": "walk",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "C12_FinalSill",
+      "top": [
+        -270,
+        59.3,
+        -115.3
+      ],
+      "size": [
+        5,
+        0.5,
+        4.6
+      ],
+      "mode": "walk",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "C13_S2_Existing",
+      "top": [
+        -270,
+        60,
+        -110
+      ],
+      "size": [
+        4,
+        0.5,
+        4
+      ],
+      "mode": "jump",
+      "skin": "existing",
+      "room": "M10"
+    },
+    {
+      "id": "H01_Awning",
+      "top": [
+        -254,
+        52.7,
+        -150
+      ],
+      "size": [
+        5,
+        0.5,
+        3
+      ],
+      "mode": "dash",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "H02_Climb",
+      "top": [
+        -260,
+        54.3,
+        -147.7
+      ],
+      "size": [
+        4,
+        0.5,
+        3
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M10"
+    },
+    {
+      "id": "H03_Dash",
+      "top": [
+        -266,
+        55,
+        -147.7
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "dash",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "H04_Climb",
+      "top": [
+        -271.7,
+        56.6,
+        -147.7
+      ],
+      "size": [
+        6,
+        0.5,
+        3
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M10"
+    },
+    {
+      "id": "H05_Cake",
+      "top": [
+        -276,
+        57.3,
+        -144.4
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "jump",
+      "skin": "ShortcakeStep",
+      "room": "M10"
+    },
+    {
+      "id": "H06_Climb",
+      "top": [
+        -276,
+        58.9,
+        -139.8
+      ],
+      "size": [
+        3.2,
+        0.5,
+        4
+      ],
+      "mode": "climb",
+      "skin": "BiscuitBookcase",
+      "room": "M10"
+    },
+    {
+      "id": "H07_Dash",
+      "top": [
+        -276,
+        59.6,
+        -133.6
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "dash",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "H08_DashRoofWindow",
+      "top": [
+        -271.7,
+        60.6,
+        -130
+      ],
+      "size": [
+        4,
+        0.5,
+        4
+      ],
+      "mode": "dash",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "H09_CookieRoof",
+      "top": [
+        -272.7,
+        60.6,
+        -123.8
+      ],
+      "size": [
+        3.2,
+        0.5,
+        3.2
+      ],
+      "mode": "dash",
+      "skin": "WaferBridge",
+      "room": "M10"
+    },
+    {
+      "id": "H10_MergeDash",
+      "top": [
+        -268,
+        59.3,
+        -118.2
+      ],
+      "size": [
+        3.2,
+        0.5,
+        2.8
+      ],
+      "mode": "dash",
+      "skin": "existing",
+      "room": "M10"
+    },
+    {
+      "id": "Mallow_A",
+      "top": [
+        -245,
+        45,
+        -188.8
+      ],
+      "size": [
+        1.2,
+        0.5,
+        1.2
+      ],
+      "mode": "jump",
+      "skin": "marshmallow",
+      "room": "M8"
+    },
+    {
+      "id": "Mallow_B",
+      "top": [
+        -245.5,
+        44.9,
+        -187.1
+      ],
+      "size": [
+        1.2,
+        0.5,
+        1.2
+      ],
+      "mode": "bounce",
+      "skin": "marshmallow",
+      "room": "M8"
+    },
+    {
+      "id": "Mallow_C",
+      "top": [
+        -244.4,
+        44.8,
+        -185.6
+      ],
+      "size": [
+        1.2,
+        0.5,
+        1.2
+      ],
+      "mode": "bounce",
+      "skin": "marshmallow",
+      "room": "M9"
+    }
+  ],
+  "paths": {
+    "normal": [
+      "A00_M7_Existing",
+      "A01_WaferEntry",
+      "A02_Floor",
+      "A03_Cake",
+      "A04_ClimbBookcase",
+      "A05_MacaronGallery",
+      "A06_Overlook",
+      "A07_DescendingBeam",
+      "A08_WallShelf",
+      "A09_ClimbShelf",
+      "A10_Cushion",
+      "A11_WindowExit",
+      "AB_WaferBridge",
+      "B00_Entry",
+      "B01_Gallery",
+      "B02_Cake",
+      "B03_Shelf",
+      "B04_Climb",
+      "B05_Beam",
+      "B06_DescendingGallery",
+      "B07_Cake",
+      "B08_Climb",
+      "B09_Cushion",
+      "B10_WindowExit",
+      "C00_Entry",
+      "C01_Floor",
+      "C02_Cake",
+      "C03_ClimbShelf",
+      "C04_Cake",
+      "C05_Gallery",
+      "C06_DownBeam",
+      "C07_Cake",
+      "C08_Climb",
+      "C09_Cushion",
+      "C10_ClimbAttic",
+      "C11_WaferWindow",
+      "C12_FinalSill",
+      "C13_S2_Existing"
+    ],
+    "hard": [
+      "A00_M7_Existing",
+      "A01_WaferEntry",
+      "A02_Floor",
+      "A03_Cake",
+      "A04_ClimbBookcase",
+      "A05_MacaronGallery",
+      "A06_Overlook",
+      "A07_DescendingBeam",
+      "A08_WallShelf",
+      "A09_ClimbShelf",
+      "A10_Cushion",
+      "A11_WindowExit",
+      "AB_WaferBridge",
+      "B00_Entry",
+      "B01_Gallery",
+      "B02_Cake",
+      "B03_Shelf",
+      "B04_Climb",
+      "B05_Beam",
+      "B06_DescendingGallery",
+      "B07_Cake",
+      "B08_Climb",
+      "B09_Cushion",
+      "B10_WindowExit",
+      "H01_Awning",
+      "H02_Climb",
+      "H03_Dash",
+      "H04_Climb",
+      "H05_Cake",
+      "H06_Climb",
+      "H07_Dash",
+      "H08_DashRoofWindow",
+      "H09_CookieRoof",
+      "H10_MergeDash",
+      "C12_FinalSill",
+      "C13_S2_Existing"
+    ],
+    "mallow": [
+      "A11_WindowExit",
+      "Mallow_A",
+      "Mallow_B",
+      "Mallow_C",
+      "B00_Entry"
+    ]
+  }
+}

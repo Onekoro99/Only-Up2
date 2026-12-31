@@ -1,0 +1,1 @@
+Colliders before/after=3405/3405; changed=0; expansion colliders=0; renderers=351; all-LOD triangles=1199292

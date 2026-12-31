@@ -1,0 +1,29 @@
+import pathlib,json,hashlib,zipfile,struct,re,xml.etree.ElementTree as ET,datetime
+O=pathlib.Path('outputs/s3-maze-v2')
+plan=json.loads((O/'Plan.json').read_text(encoding='utf8'));summary=json.loads((O/'ValidationSummary.json').read_text(encoding='utf8'));audit=json.loads((O/'FinalAudit.json').read_text(encoding='utf8'))
+assert summary['forward']['total']==len(plan['edges'])==791
+assert summary['continuous']['completed']==summary['continuous']['total']==278
+assert summary['reverse']['passed']==summary['reverse']['total']==174
+for f in O.glob('*.svg'):ET.parse(f)
+for name in ['3D','Side']:
+ a=json.loads((O/f'Before_{name}.png.json').read_text());b=json.loads((O/f'After_{name}.png.json').read_text())
+ for key in ['cameraPosition','cameraRotation','orthographicSize','fieldOfView','boundsCenter','boundsSize']:assert a[key]==b[key],(name,key)
+for f in list(O.glob('*.png'))+list((O/'PlayerViews').glob('Player_*.png')):
+ if f.name.startswith('Preview'):continue
+ data=f.read_bytes();assert data[:8]==b'\x89PNG\r\n\x1a\n';width,height=struct.unpack('>II',data[16:24])
+ if 'Contact' not in f.name:assert width>=4096,(f,width,height)
+for src in re.findall(r'(?:src|href)="([^"]+)"',(O/'Review.html').read_text(encoding='utf8')):assert (O/src).is_file(),src
+source=pathlib.Path('C:/Users/9shun/UnityProjects/Only-Up2/Assets/GirlsFall/S3CandyMaze_Design_20261220/Scenes/CandyKingdom_S3CandyMaze_Graybox.unity')
+assert source.read_bytes()==(O/'Backup/BeforeRedesign.unity').read_bytes()
+scene=pathlib.Path('C:/Users/9shun/UnityProjects/Only-Up2')/audit['scene']
+project_plan=scene.parent.parent/'Design/Plan.json';assert project_plan.read_bytes()==(O/'Plan.json').read_bytes()
+ignore={'PlanDuringCheck.json','RerouteCandidates.json','Selected.json','Reverse_100.json','Manifest.json'}
+files=[f for f in O.iterdir() if f.is_file() and f.name not in ignore and not f.name.startswith('Preview') and f.suffix in {'.json','.csv','.md','.svg','.html','.png'}]
+files += [f for f in (O/'PlayerViews').iterdir() if f.name.startswith('Player_') or f.name=='Index.csv']
+files += [f for f in (O/'Source').iterdir() if f.is_file()]
+manifest=dict(created=datetime.datetime.now().astimezone().isoformat(),scene=audit['scene'],scene_sha256=hashlib.sha256(scene.read_bytes()).hexdigest(),plan_sha256=hashlib.sha256((O/'Plan.json').read_bytes()).hexdigest(),original_scene_unchanged=True,matched_comparison_cameras=True,images_4k_checked=True,play_mode_test_scope='791 individual, 278 continuous, 174 reverse, 78 repeated, 4 real-frame bounce; blind human exploration not performed',files=[dict(path=f.relative_to(O).as_posix(),bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(files)])
+(O/'Manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8');files.append(O/'Manifest.json')
+dest=pathlib.Path('outputs/GirlsFall_S3CandyMaze_V2_Review.zip')
+with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+ for f in sorted(files):z.write(f,'GirlsFall_S3CandyMaze_V2_Review/'+f.relative_to(O).as_posix())
+with zipfile.ZipFile(dest) as z:assert z.testzip() is None;print('ZIP verified',len(z.namelist()),'files',dest.stat().st_size,'bytes')

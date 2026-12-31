@@ -1,0 +1,60 @@
+import pathlib,json,math,collections,hashlib,datetime,shutil
+O=pathlib.Path('outputs/GirlsFall_WorldComposition_Phase2');D=O/'04_Data'
+def dump(n,d):(D/n).write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf8')
+old=json.loads(pathlib.Path('GirlsFall_CurrentMapReview/09_MapData/stage_summary.json').read_text(encoding='utf8'))
+s3=json.loads(pathlib.Path('GirlsFall_CurrentMapReview/09_MapData/current_S3_plan.json').read_text(encoding='utf8'))
+stage_data=[
+ ('S1','Candy town',0,59.3,[-330,0,-370],[-155,59.3,-185],[-320,0,-300],[-205,59.3,-208],[.78,.45,.30],7,'探索・基礎操作／屋根・内外往復・複数の小さな街区'),
+ ('S2','Cookie ravines',60,135,[-235,60,-235],[-55,135,-25],[-205,60,-205],[-80,135,-30],[.90,.65,.30],9,'崖面登攀・渓谷横断／吊り橋・マシュマロを再活用'),
+ ('S3','Retained candy maze V2',135,225,[-85.03027,134.450012,-161.05],[107.61534,225,-19.00288],[-80,135,-30],[80,225,-160],[.92,.32,.50],10,'現行V2を同座標で保持／45分岐・18行き止まり・6下降・4短縮'),
+ ('S4','Macaron archipelago',225,305,[-5,225,-195],[145,305,-25],[80,225,-160],[35,305,-65],[.42,.79,.77],11,'分散した浮遊群島／着地精度・空中旋回・一部可動足場'),
+ ('S5','Cake mountain chain',305,400,[-85,305,-175],[85,400,25],[35,305,-65],[-15,400,-115],[.94,.62,.74],13,'三つの不揃いなケーキ峰／側面・内部・頂部を行き来'),
+ ('S6','Confectionery citadel',400,480,[-95,400,-185],[55,480,-25],[-15,400,-115],[15,480,-70],[.67,.55,.89],10,'非対称の塔群／城内外の複合攻略・最高到達面480m')]
+stages=[]
+for idx,t in enumerate(stage_data):
+ ident,name,low,high,mn,mx,entry,end,color,minutes,theme=t
+ stages.append(dict(id=ident,name=name,altitude=[low,high],min=mn,max=mx,entry=entry,exit=end,color=color,target_minutes=minutes,theme=theme,current=old[idx],status='proposal envelope only; not playable geometry',preserve='S3 entire V2 unchanged' if ident=='S3' else 'S1 existing M0-M7 exploration assembly unchanged in this phase' if ident=='S1' else 'reuse existing gimmick behavior and assets where suitable'))
+connections=[]
+for i in range(5):
+ a,b=stages[i],stages[i+1];current_a=a['current']['end_xyz'];current_b=b['current']['entry_xyz']
+ connections.append(dict(id=a['id']+'_'+b['id'],current_end=current_a,current_start=current_b,proposed_end=a['exit'],proposed_start=b['entry'],height_change_proposed=b['entry'][1]-a['exit'][1],horizontal_gap_centers=math.hypot(b['entry'][0]-a['exit'][0],b['entry'][2]-a['exit'][2]),coordinate_change_requires_approval=current_a!=a['exit'] or current_b!=b['entry'],end_horizontal_relocation=math.hypot(a['exit'][0]-current_a[0],a['exit'][2]-current_a[2]),start_horizontal_relocation=math.hypot(b['entry'][0]-current_b[0],b['entry'][2]-current_b[2]),concept='短い建築/足場間の受け渡し。中心線はジャンプ間隔ではない。最終配置はフェーズ3・4で実Motor検証。'))
+goal=dict(current=[-120,480.13,330],proposed_platform=[15,480,-70],proposed_trigger=[15,480.13,-70],coordinate_change_requires_approval=True,reason='最終城をS3/S5の上へ折り返し、約400m離れた北方への長い横展開をなくす。到達高度は維持。')
+shapes=[]
+def shape(ident,stage,kind,p,size,rotation=None,role='concept_mass'):
+ shapes.append(dict(id=ident,stage=stage,kind=kind,position=p,size=size,rotation=rotation or [0,0,0],role=role))
+# Massing only, not a detailed greybox or an arrangement of playable platforms.
+for ident,p,size in [('LearningHouse',[-305,9,-300],[18,18,18]),('MarketRoof',[-272,16,-336],[24,24,20]),('WestWorkshop',[-294,24,-259],[20,32,18]),('UpperGate',[-205,50.3,-210],[22,18,20])]:shape(ident,1,'box',p,size)
+for ident,p,size,rot in [('WestBiscuitWall',[-201,81,-202],[32,42,48],[0,12,0]),('SplitWaferRidge',[-135,103,-154],[27,52,65],[0,-25,0]),('NorthCookieButtress',[-91,121,-70],[35,28,34],[0,20,0])]:shape(ident,2,'box',p,size,rot)
+for ident,p,size in [('SouthLanding',[78,222.5,-163],[24,5,22]),('EastIslands',[112,253,-122],[37,8,33]),('NorthDrift',[76,277,-53],[34,8,30]),('WestTurn',[23,291,-95],[30,7,28]),('ExitIsland',[35,302,-65],[25,6,23])]:shape(ident,4,'macaron',p,size)
+for ident,p,size,rot in [('LowerStrawberryPeak',[35,329,-77],[62,48,64],[0,12,0]),('HollowMiddlePeak',[-30,355,-15],[64,65,63],[0,-18,0]),('UpperTiltedPeak',[-45,373,-125],[57,45,56],[0,25,8])]:shape(ident,5,'cake',p,size,rot)
+for ident,p,size in [('WestGate',[-66,418,-140],[28,36,24]),('ArchiveTower',[-67,443,-72],[25,62,25]),('SouthCourtyard',[-15,420,-147],[48,7,40]),('EastBelfry',[28,448,-123],[26,56,26]),('CrownKeep',[10,455,-67],[38,50,38])]:shape(ident,6,'tower' if ident!='SouthCourtyard' else 'box',p,size)
+# A macro flow graph: large schematic moves, NOT single jump targets.
+flows=[
+ dict(id='S1_DISCOVERY',stage=1,category='safe',points=[[-320,0,-300],[-305,9,-300],[-272,20,-336],[-294,29,-259],[-218,29,-248],[-205,59.3,-208]]),
+ dict(id='S1_ROOF_SHORTCUT',stage=1,category='risk',points=[[-305,9,-300],[-262,26,-284],[-218,29,-248]]),
+ dict(id='S2_CANYON',stage=2,category='safe',points=[[-205,60,-205],[-214,74,-219],[-159,89,-170],[-116,104,-123],[-145,115,-85],[-80,135,-30]]),
+ dict(id='S2_WAFER_CLIMB',stage=2,category='risk',points=[[-159,89,-170],[-116,104,-123],[-80,135,-30]]),
+ dict(id='S4_ISLAND_LOOP',stage=4,category='safe',points=[[80,225,-160],[112,257,-122],[76,281,-53],[23,294.5,-95],[35,305,-65]]),
+ dict(id='S4_AIR_DASH',stage=4,category='risk',points=[[112,257,-122],[23,294.5,-95],[35,305,-65]]),
+ dict(id='S5_INSIDE_OUT',stage=5,category='safe',points=[[35,305,-65],[52,332,-91],[12,325,-60],[-30,352,-15],[-46,345,-37],[-57,375,-118],[-15,400,-115]]),
+ dict(id='S5_FACE_MANTLE',stage=5,category='risk',points=[[52,332,-91],[-45,370,-125],[-15,400,-115]]),
+ dict(id='S6_CASTLE',stage=6,category='safe',points=[[-15,400,-115],[-66,418,-140],[-43,431,-150],[-67,451,-72],[-48,440,-91],[28,464,-123],[15,480,-70]]),
+ dict(id='S6_ROOF_RISK',stage=6,category='risk',points=[[-43,431,-150],[28,464,-123],[15,480,-70]]),
+ dict(id='S2_BRIDGE_SPAN_A',stage=2,category='bridge',points=[[-182,88,-192],[-151,91,-163]]),
+ dict(id='S2_BRIDGE_SPAN_B',stage=2,category='bridge',points=[[-124,113,-116],[-95,119,-83]])]
+falls=[
+ dict(id='F1',origin=[35,387,-77],candidate='S5 lower ordinary cake route',candidate_stage=5,expected_height_band=[305,350],type='同ステージ下層',method='proposed mass/route envelope only'),
+ dict(id='F2',origin=[26.87,273,-83.3686],candidate='existing S3 5A vicinity',candidate_stage=3,expected_height_band=[200,225],type='一つ下のステージ',method='existing S3 Collider ray to be sampled; future S4 void not yet built'),
+ dict(id='F3',origin=[-1.35887,381,-92.9288],candidate='existing S3 ordinary routes',candidate_stage=3,expected_height_band=[135,225],type='複数ステージ落下',method='S4 island gaps + S5 cavity concept; not a guaranteed trajectory'),
+ dict(id='F4',origin=[-50,447,-120],candidate='S5 upper cake side/roof',candidate_stage=5,expected_height_band=[365,400],type='一つ下のステージ',method='proposed cake normal route footprint, not a rescue platform'),
+ dict(id='F5',origin=[-20,442,-169],candidate='ground via open south slot',candidate_stage=0,expected_height_band=[0,0],type='地上まで落下',method='column outside candidate solid masses; real trajectories and incidental lower catches unverified'),
+ dict(id='F6',origin=[-205,117,-210],candidate='proposed S1 upper gatehouse normal roof',candidate_stage=1,expected_height_band=[0,59.3],type='S2からS1へ',method='proposed S1 normal gatehouse roof; unbuilt and not a current support claim')]
+overlaps=[]
+for a,b in zip(stages,stages[1:]):
+ w=max(0,min(a['max'][0],b['max'][0])-max(a['min'][0],b['min'][0]));d=max(0,min(a['max'][2],b['max'][2])-max(a['min'][2],b['min'][2]))
+ overlaps.append(dict(lower=a['id'],upper=b['id'],xz_envelope_overlap_m2=w*d,warning='Envelope overlap only; not landing surface area or probability.'))
+old_min=[min(x['route_visual_x_min'] for x in old),min(x['route_visual_z_min'] for x in old)];old_max=[max(x['route_visual_x_max'] for x in old),max(x['route_visual_z_max'] for x in old)];new_min=[min(x['min'][0] for x in stages),min(x['min'][2] for x in stages)];new_max=[max(x['max'][0] for x in stages),max(x['max'][2] for x in stages)]
+old_area=(old_max[0]-old_min[0])*(old_max[1]-old_min[1]);new_area=(new_max[0]-new_min[0])*(new_max[1]-new_min[1])
+plan=dict(version='Phase2-A',status='UNAPPROVED COMPOSITION ONLY; no stage reconstruction authorized yet',source_scene='Assets/GirlsFall/S3CandyMaze_Redesign_V2/Scenes/CandyKingdom_S3CandyLabyrinth_V2.unity',preview_scene='Assets/GirlsFall/WorldComposition_Phase2_20261227/Scenes/CandyKingdom_Composition_Proposal_A.unity',stages=stages,connections=connections,goal=goal,shapes=shapes,macro_flows=flows,fall_candidates=falls,overlaps=overlaps,retained_source_roots=['S3_CandyLabyrinth_V2','MysteryTower_Exploration_V2'],footprint=dict(current_min_xz=old_min,current_max_xz=old_max,current_area_m2=old_area,proposed_min_xz=new_min,proposed_max_xz=new_max,proposed_area_m2=new_area,reduction_fraction=1-new_area/old_area,definition='Current: renderer AABB for route assemblies. Proposed: stage planning envelopes, not actual built geometry; not a like-for-like physical density metric.'),created=datetime.datetime.now().astimezone().isoformat())
+dump('CompositionPlan.json',plan)
+print('proposed footprint',new_max[0]-new_min[0],new_max[1]-new_min[1],'AABB area reduction',round((1-new_area/old_area)*100,1),'percent')

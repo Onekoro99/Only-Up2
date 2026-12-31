@@ -1,0 +1,142 @@
+import json,math,random,pathlib,heapq,collections
+O=pathlib.Path('outputs/s3-maze-v2');O.mkdir(exist_ok=True);rng=random.Random(303220)
+nodes={};links=[];paths=[];edges=[]
+def node(k,p,kind='junction',cell=-1):nodes[k]=dict(id=k,p=list(p),kind=kind,cell=cell);return k
+def link(a,b,category='network',bidirectional=False,shape=None,kind=None):
+ ident=f'P{len(links):03d}';links.append(dict(id=ident,a=a,b=b,category=category,bidirectional=bidirectional,shape=shape or rng.choice(['L','U','S','J','curve']),kind=kind));return ident
+entry=node('ENTRY',[-80,135,-30],'entry');exit=node('EXIT',[80,225,-160],'exit')
+for ident,p in [('I1',[-59,135,-38]),('I2',[-65,136.5,-58]),('I3',[-46,136,-24])]:node(ident,p)
+for x in ['I1','I2','I3']:link(entry,x,bidirectional=True)
+link('I1','I2',bidirectional=True);link('I2','I3',bidirectional=True)
+angles=[0,113,239,43,171,289];bases=[137,152,167,182,197,212]
+local={'A':(-20,-7,0),'B':(-13,19,3.5),'E':(20,12,0),'H':(-20,-24,3.5),'F':(0,0,7),'C':(15,-24,10.5),'D':(-27,4,3.5)}
+for i,(angle,y) in enumerate(zip(angles,bases)):
+ c,s=math.cos(math.radians(angle)),math.sin(math.radians(angle))
+ for k,(x,z,dy) in local.items():node(f'{i}{k}',[round(x*c-z*s,4),y+dy,round(-80+x*s+z*c,4)],'junction',i)
+ # topology is authored as a connected network before selecting any preferred solution.
+ variants=[ [('A','B'),('A','E'),('A','H'),('B','E'),('B','F'),('E','F'),('H','E'),('H','C'),('F','C')],
+ [('A','B'),('A','E'),('A','H'),('B','H'),('E','B'),('E','F'),('H','F'),('B','C'),('F','C')],
+ [('A','B'),('A','E'),('A','H'),('B','F'),('H','B'),('E','H'),('H','F'),('E','C'),('F','C')],
+ [('A','B'),('A','E'),('A','H'),('B','E'),('E','F'),('H','F'),('F','B'),('E','C'),('B','C')],
+ [('A','B'),('A','E'),('A','H'),('B','H'),('E','F'),('H','F'),('F','E'),('B','C'),('F','C')],
+ [('A','B'),('A','E'),('A','H'),('B','F'),('E','H'),('H','B'),('H','F'),('E','C'),('F','C')],
+ [('A','B'),('A','E'),('A','H'),('B','E'),('E','H'),('H','F'),('F','B'),('B','C'),('F','C')],
+ [('A','B'),('A','E'),('A','H'),('B','H'),('E','B'),('H','F'),('E','F'),('B','C'),('F','C')]]
+ for a,b in variants[i]:link(f'{i}{a}',f'{i}{b}',bidirectional=True)
+ link(f'{i}C',f'{i}D','descent',False,'J')
+ # Deep deceptive branches have their own junction, not merely a one-jump cul-de-sac.
+ f=nodes[f'{i}F']['p'];h=nodes[f'{i}H']['p'];phase=math.radians(angle+25)
+ j=node(f'{i}DJ',[f[0]+math.cos(phase)*13,y+7,f[2]+math.sin(phase)*13],'branch',i)
+ link(f'{i}F',j,'network',True,'U')
+ for suffix,source,dx,dz,dy in [('X',j,22,22,12.0),('Y',f'{i}H',-24,-18,11.8)]:
+  p=nodes[source]['p'];dest=node(f'{i}{suffix}',[p[0]+dx*c-dz*s,y+dy,p[2]+dx*s+dz*c],'dead_end',i);link(source,dest,'dead',True,'U' if suffix=='X' else 'S')
+ if True:
+  p=nodes[j]['p'];dest=node(f'{i}Z',[p[0]-17*c-12*s,y+11.5,p[2]-17*s+12*c],'dead_end',i);link(j,dest,'dead',True,'J')
+# The S4 scenery cake is collider-free but visually occupies the former upper-cell volume.
+# Relocate only the new S3 upper cell, preserving all existing S4 scenery and systems.
+for n in nodes.values():
+ if n['cell']==5:n['p'][0]+=40;n['p'][2]-=20
+for x in ['I1','I2','I3']:link(x,'0A',bidirectional=True)
+for i in range(5):
+ d=nodes[f'{i}D']['p'];c=nodes[f'{i}C']['p'];v=[d[0]-c[0],d[2]-c[2]];ll=math.hypot(*v);portal=node(f'{i}P',[d[0]+v[0]/ll*14,d[1],d[2]+v[1]/ll*14],'junction',i)
+ link(f'{i}D',portal,bidirectional=True,shape='U');link(portal,f'{i+1}A','network',False,'S')
+# Four distributed risky transfers share junctions with the rest of the labyrinth.
+for i in [0,1,3,4]:link(f'{i}B',f'{i}D','risk',False,'S')
+link('3E','3C','shortcut',False,'J')
+x=node('FINAL_TURN',[105,225,-105],'junction',7);link('5D',x,'network',False,'U');link(x,exit,'network',False,'J')
+# Existing bounce prefabs in optional network spurs. No performance changes.
+g=nodes['2B']['p'];g0=node('GUMMY_BASE',[g[0]+5,g[1],g[2]-2],'gummy_base',2);g1=node('GUMMY_LAND',[g[0]+8.8,g[1]+4.4,g[2]-2],'junction',2)
+link('2B',g0,'network',True,'L');link(g0,g1,'gummy',False,'L','gummy');link(g1,'2B','network',False,'J')
+m=nodes['5E']['p'];m0=node('MALLOW_BASE',[m[0]+3,m[1],m[2]+4],'mallow_base',5);m1=node('MALLOW_LAND',[m[0]+5,m[1]+.2,m[2]+4],'junction',5)
+link('5E',m0,'network',True,'L');link(m0,m1,'mallow',False,'L','mallow');link(m1,'5E','network',False,'S')
+
+def increments(dy,n):
+ if dy<0:return [dy/n]*n
+ # Preserve achievable jump/ledge heights; no 1.15~1.35m ungrabbable risers.
+ rr=[];left=dy
+ while left>1e-5:
+  v=min(left,[.7,1.55,.85,.65,1.55][len(rr)%5])
+  if 1.05<v<1.35:v/=2
+  rr.append(v);left-=v
+ while len(rr)<n:rr.insert(rng.randrange(len(rr)+1),0)
+ return rr
+
+def curve_run(a,end,shape,seed):
+ dx=end[0]-a[0];dz=end[2]-a[2];length=math.hypot(dx,dz)
+ if shape=='straight' or length<2.2:return [a[:],end[:]]
+ d=[dx/length,dz/length];r=[-d[1],d[0]];amp=min(.85,max(.25,length*.18));sign=1 if seed%2 else -1
+ if shape=='U':controls=[a,[a[0]+r[0]*amp*sign,a[1],a[2]+r[1]*amp*sign],[end[0]+r[0]*amp*sign,a[1],end[2]+r[1]*amp*sign],end]
+ elif shape in ('L','J'):controls=[a,[a[0]+d[0]*length*.45+r[0]*amp*sign,a[1],a[2]+d[1]*length*.45+r[1]*amp*sign],end]
+ else:controls=[a,[a[0]+d[0]*length*.33+r[0]*amp*sign,a[1],a[2]+d[1]*length*.33+r[1]*amp*sign],[a[0]+d[0]*length*.67-r[0]*amp*sign,a[1],a[2]+d[1]*length*.67-r[1]*amp*sign],end]
+ # Rounded Catmull-Rom path; exact endpoints, 0.5m-ish sampling.
+ out=[];cp=[controls[0]]+controls+[controls[-1]]
+ for k in range(1,len(cp)-2):
+  p0,p1,p2,p3=cp[k-1:k+3];cnt=max(3,math.ceil(math.dist(p1,p2)/.5))
+  for j in range(cnt):
+   t=j/cnt;out.append([.5*((2*p1[q])+(-p0[q]+p2[q])*t+(2*p0[q]-5*p1[q]+4*p2[q]-p3[q])*t*t+(-p0[q]+3*p1[q]-3*p2[q]+p3[q])*t*t*t) for q in range(3)])
+ out.append(end[:]);return out
+
+# Assign distinct physical approach ports at every shared junction, including incoming links.
+incident=collections.defaultdict(list);ports={}
+for lk in links:
+ if lk['kind']:continue
+ for side,other in [('a','b'),('b','a')]:
+  a=nodes[lk[side]]['p'];b=nodes[lk[other]]['p'];incident[lk[side]].append((math.atan2(b[2]-a[2],b[0]-a[0]),lk['id'],side))
+for key,items in incident.items():
+ items.sort();n=len(items);best=None
+ for deg in range(360):
+  phase=math.radians(deg);angles=[phase+2*math.pi*i/n for i in range(n)];cost=sum(((v-items[i][0]+math.pi)%(2*math.pi)-math.pi)**2 for i,v in enumerate(angles))
+  if best is None or cost<best[0]:best=(cost,angles)
+ for item,angle in zip(items,best[1]):ports[(item[1],item[2])]=[math.cos(angle),math.sin(angle)]
+
+ports[('P111','a')]=[0,-1] # Keep the exit run away from the gummy launch column.
+for lk in links:
+ if (O/'ShapeOverrides.json').exists():lk['shape']=json.loads((O/'ShapeOverrides.json').read_text()).get(lk['id'],lk['shape'])
+ a=nodes[lk['a']]['p'];b=nodes[lk['b']]['p'];L=math.hypot(b[0]-a[0],b[2]-a[2]);dy=b[1]-a[1]
+ if lk['kind']:
+  paths.append(dict(**lk,points=[a,b],edges=[]));continue
+ collar=min(5,L*.28);dx=(b[0]-a[0])/L;dz=(b[2]-a[2])/L;pa=ports[(lk['id'],'a')];pb=ports[(lk['id'],'b')];aa=[a[0]+pa[0]*collar,a[1],a[2]+pa[1]*collar];bb=[b[0]+pb[0]*collar,b[1],b[2]+pb[1]*collar];midL=max(.1,math.hypot(bb[0]-aa[0],bb[2]-aa[2]));n=max(1,math.ceil(midL/7),math.ceil(abs(dy)/1.55));rr=increments(dy,n)
+ # Dead ends descend by <=1m per step too, so their return ascent is possible.
+ if dy<0 and lk['bidirectional']:rr=[dy/max(n,math.ceil(-dy/.85))]*max(n,math.ceil(-dy/.85))
+ pts=[a,aa];y=a[1];perp=[-(bb[2]-aa[2])/midL,(bb[0]-aa[0])/midL] if midL else [1,0];bend=rng.uniform(-1.5,1.5);bend=json.loads((O/'BendOverrides.json').read_text()).get(lk['id'],bend) if (O/'BendOverrides.json').exists() else bend
+ for j,rise in enumerate(rr):
+  t=(j+1)/len(rr);y+=rise;pts.append([aa[0]+(bb[0]-aa[0])*t+perp[0]*bend*math.sin(t*math.pi),y,aa[2]+(bb[2]-aa[2])*t+perp[1]*bend*math.sin(t*math.pi)])
+ pts.append(b)
+ if lk['b'] in ['GUMMY_BASE','MALLOW_BASE']:pts=[a,b]
+ if lk['category']=='risk' and midL>7:pts=[a,aa,[bb[0],a[1],bb[2]],b]
+ ids=[]
+ for j,(u,v) in enumerate(zip(pts,pts[1:])):
+  rise=v[1]-u[1];ll=math.hypot(v[0]-u[0],v[2]-u[2]);kind='mantle' if rise>=1.35 else 'drop' if rise<-.9 else 'jump';gap=.14 if kind=='mantle' else .65
+  if lk['category']=='risk' and rise<=.85 and rise>=-.9 and ll>5.3:kind='dash';gap=3.15
+  elif lk['category'] not in ('dead','descent') and kind=='jump' and ll>6.4 and j%4==1:kind='dash';gap=3.0
+  if ll<gap+1.35 and kind!='mantle':gap=max(.12,ll-1.35)
+  ident=lk['id']+f'_{j:02}';ov=json.loads((O/'EdgeOverrides.json').read_text()).get(ident,{}) if (O/'EdgeOverrides.json').exists() else {};gap=ov.get('gap',gap);kind=ov.get('kind',kind)
+  dx=(v[0]-u[0])/ll;dz=(v[2]-u[2])/ll;end=[v[0]-dx*(gap+.8)-dz*ov.get('offset',0),u[1],v[2]-dz*(gap+.8)+dx*ov.get('offset',0)]
+  ident=lk['id']+f'_{j:02}';width=rng.choice([.78,.85,.95,1.05]);width=.72 if lk['category']=='risk' and j%3==0 else width
+  tail=[end[0]-dx*1.5,end[1],end[2]-dz*1.5]
+  if math.dist(u,end)>3 and j not in (0,len(pts)-2):run=curve_run(u,tail,lk['shape'],len(edges))+[[tail[0]+(end[0]-tail[0])*t,tail[1],tail[2]+(end[2]-tail[2])*t] for t in [.25,.5,.75,1]]
+  else:run=[u,end]
+  ed=dict(id=ident,path=lk['id'],category=lk['category'],a=u,b=v,kind=kind,gap=gap,width=width,landingWidth=1.5 if kind=='mantle' else 1.15,landingLength=1.6,run=run,bidirectional=lk['bidirectional'],shape=lk['shape']);edges.append(ed);ids.append(ident)
+ paths.append(dict(**lk,points=pts,edges=ids))
+
+excluded=json.loads((O/'ExcludedPaths.json').read_text()) if (O/'ExcludedPaths.json').exists() else {}
+links=[x for x in links if x['id'] not in excluded];paths=[x for x in paths if x['id'] not in excluded];edges=[x for x in edges if x['path'] not in excluded]
+# Select the normal solution only after the entire connected graph has been authored.
+adj=collections.defaultdict(list)
+for lk in paths:
+ if lk['category'] in ('dead','risk','shortcut','gummy','mallow'):continue
+ cost=sum(math.dist(a,b) for a,b in zip(lk['points'],lk['points'][1:]))+len(lk['points'])*.5
+ adj[lk['a']].append((lk['b'],lk['id'],cost))
+queue=[(0,'ENTRY',[])];seen=set();normal=None
+while queue:
+ cost,k,seq=heapq.heappop(queue)
+ if k in seen:continue
+ seen.add(k)
+ if k=='EXIT':normal=seq;break
+ for target,ident,c in adj[k]:heapq.heappush(queue,(cost+c,target,seq+[ident]))
+assert normal
+by={r['id']:r for r in paths};main=[]
+for ident in normal:main+=by[ident]['points'][1:] if main else by[ident]['points']
+plan=dict(version=2,entry=nodes['ENTRY']['p'],exit=nodes['EXIT']['p'],nodes=list(nodes.values()),links=links,paths=paths,edges=edges,normalPathIds=normal,main=main,notes=['Connected network authored before normal solution selection','Six normal mandatory descents; no rescue-only geometry','Reference density is structural; all generated candy runs have gameplay colliders'])
+(O/'Plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf8')
+print('nodes',len(nodes),'paths',len(paths),'edges',len(edges),'dead ends',sum(x['kind']=='dead_end' for x in nodes.values()),'normal paths',len(normal),'main metres',sum(math.dist(a,b) for a,b in zip(main,main[1:])))

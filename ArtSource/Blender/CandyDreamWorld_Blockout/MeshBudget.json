@@ -1,0 +1,26 @@
+[
+  {
+    "name": "CakePlateau",
+    "triangles": 668
+  },
+  {
+    "name": "CookieCliff",
+    "triangles": 860
+  },
+  {
+    "name": "TwinCakeMountain",
+    "triangles": 2878
+  },
+  {
+    "name": "CreamRidge",
+    "triangles": 2878
+  },
+  {
+    "name": "FloatingCakeIsland",
+    "triangles": 764
+  },
+  {
+    "name": "WaferSpan",
+    "triangles": 476
+  }
+]

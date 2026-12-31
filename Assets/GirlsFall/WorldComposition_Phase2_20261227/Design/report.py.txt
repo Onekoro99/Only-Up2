@@ -1,0 +1,161 @@
+import json,pathlib,math,csv,collections,hashlib,html,datetime,shutil
+O=pathlib.Path('outputs/GirlsFall_WorldComposition_Phase2');D=O/'04_Data';I=O/'00_重要資料';p=json.loads((D/'CompositionPlan.json').read_text(encoding='utf8'));measure=json.loads((O/'01_CurrentAudit/MovementMeasurements.json').read_text(encoding='utf8'));oldraw=json.loads(pathlib.Path('GirlsFall_CurrentMapReview/09_MapData/live_scene_raw.json').read_text(encoding='utf8'));probe=json.loads((D/'ExistingFallCandidateProbes.json').read_text(encoding='utf8'))
+def write(f,s):pathlib.Path(f).write_text(s,encoding='utf8')
+def dump(f,s):write(f,json.dumps(s,ensure_ascii=False,indent=2))
+def csvout(f,rows):
+ with pathlib.Path(f).open('w',encoding='utf-8-sig',newline='') as file:
+  w=csv.DictWriter(file,fieldnames=list(rows[0]));w.writeheader();w.writerows({k:json.dumps(v,ensure_ascii=False) if isinstance(v,(list,dict)) else v for k,v in row.items()} for row in rows)
+scene=pathlib.Path('C:/Users/9shun/UnityProjects/Only-Up2')/p['source_scene'];original=pathlib.Path('work/world-composition/Backup/SourceScene.unity');assert scene.read_bytes()==original.read_bytes()
+with __import__('zipfile').ZipFile('GirlsFall_CurrentMapReview_Simple.zip') as z:
+ archived=json.loads(z.read('GirlsFall_CurrentMapReview/09_MapData/stage_summary.json'));assert archived==json.loads(pathlib.Path('GirlsFall_CurrentMapReview/09_MapData/stage_summary.json').read_text(encoding='utf8'))
+audit=dict(source_scene=p['source_scene'],source_sha256=hashlib.sha256(scene.read_bytes()).hexdigest(),source_matches_backup=True,current_review_simple_zip_sha256=hashlib.sha256(pathlib.Path('GirlsFall_CurrentMapReview_Simple.zip').read_bytes()).hexdigest(),zip_stage_table_matches_current=True,latest_gameplay_changes_at_start='No differences from the current-map review source scene; new WorldComposition scenes are this task outputs, not newer gameplay revisions.',player_measurement='new test in PlayerCalibration scene copy, existing Motor and CharacterController, dt=.02; original source untouched',phase='Only Phase1 and Phase2; no playable stage rebuilding performed')
+dump(O/'01_CurrentAudit/Audit.json',audit)
+stage_rows=[]
+for s in p['stages']:
+ cur=s['current'];stage_rows.append(dict(stage=s['id'],theme=s['theme'],altitude=s['altitude'],target_minutes=s['target_minutes'],current_x_range=[cur['route_visual_x_min'],cur['route_visual_x_max']],current_z_range=[cur['route_visual_z_min'],cur['route_visual_z_max']],proposed_x_range=[s['min'][0],s['max'][0]],proposed_z_range=[s['min'][2],s['max'][2]],proposed_entry=s['entry'],proposed_exit=s['exit'],preserve=s['preserve'],implemented=False))
+csvout(D/'StageEnvelopes.csv',stage_rows);csvout(D/'ConnectionChanges.csv',p['connections']);csvout(D/'FallCandidates.csv',p['fall_candidates']);csvout(I/'03_配置と接続変更.csv',stage_rows)
+approvals=[dict(item=c['id'],current_end=c['current_end'],current_start=c['current_start'],proposed_end=c['proposed_end'],proposed_start=c['proposed_start'],requires_approval=c['coordinate_change_requires_approval'],reason='S1上部を工房近傍へ戻し渓谷入口へ短く接続' if c['id']=='S1_S2' else 'S3固定インターフェースを維持' if c['id'] in ['S2_S3','S3_S4'] else '上層を南へ折り返し、下位ステージの上方へ配置',impact='今は未適用。承認後は該当両ステージの局所接続を再設計し実Motorで検証。') for c in p['connections']]
+approvals.append(dict(item='FINAL_GOAL',current_end=p['goal']['current'],current_start=None,proposed_end=p['goal']['proposed_trigger'],proposed_start=None,requires_approval=True,reason=p['goal']['reason'],impact='ゴールTriggerの位置参照・既存保存座標との整合を本番反映前に別途検証。現在データは変更しない。'))
+csvout(I/'04_承認対象の座標変更.csv',approvals)
+specs=[
+ ('S1','4つの小街区＋既存工房。入口A/B/Cを維持し、屋根から窓を発見して内部へ戻る。','工房のM0〜M7をそのまま参照保持。上部M8〜S2接続を近傍へ折り返す。高難度の屋根横断は任意。','基礎操作・観察のチュートリアルを順序違いでも成立させる。S3型の多数の深い行き止まりは増やさない。', '80–110','8–12'),
+ ('S2','三つの不揃いな崖塊と2つの短い橋。壁面の段差・側方の棚・渓谷底を見ながら横断。','既存258.2m橋の意匠/モジュールを再利用して約87mの2スパンへ組み直す案。グミ/マシュマロの機能は維持。','既存ダッシュ必須マシュマロ区間は高難度分岐として再接続を検討。通常線にはダッシュ必須を新設しない。','100–140','10–16'),
+ ('S3','現行V2を同位置・同規模で維持。入口/出口の既存座標も固定。','45分岐・18行き止まり・6下降・4短縮は変更しない。観察場所は既存共有接続点を優先。','91支持未確認点は新しい空中足場で埋めない。経路点/着地面/空中の移行をフェーズ4で分類して検証。','既存正規278移行','既存45候補'),
+ ('S4','東側→北側→西側へ折り返す主島群。間に大小のマカロン群を挟み、上昇と方向転換で進む。','図の5個は主島の容積記号であり5ジャンプではない。静止版を先に成立させ、可動/傾斜/回転は少数の検証箇所へ段階投入。','S3出口と受け島の上面を225mで合わせる。S3上面から頭上3mの空間へ新しい下面を重ねない。共有部は重複Colliderを避ける。','110–150','10–14'),
+ ('S5','低い峰→空洞のある中峰→傾いた上峰の3峰。側面/内部/頂部を横断し、一度下降して別面から登る。','円周や螺旋坂は作らず、断層、クリームの突起、洞内の梁を攻略に使う。短縮は外壁のよじ登りや難しい横断。','容積図の円柱は山の占有候補であり完成した一枚床ではない。空洞を落下の抜けとしても機能させる。','140–190','12–18'),
+ ('S6','西門・書庫塔・南の中庭・東鐘楼・最高部の主塔を非対称に配置。城内と外壁を横断する。','最終上面480mから全体を見渡す。螺旋階段は塔内の短い接続に限定し、80mを一周道で登らせない。','バルコニー、屋根、内部階段、短い橋、反発を総合。南の外側に地上まで抜け得る空間を残す。','110–150','10–16')]
+write(I/'02_ステージ別設計.md','# ステージ別の設計方針\n\nすべてフェーズ2の提案で、図中の線は単発ジャンプの軌道や足場間隔ではありません。アクション数/分岐数の目安は未実測の内容量仮説で、待ち時間や長い一本道で時間を補いません。\n\n'+'\n\n'.join(f'## {a}\n\n{b}\n\n{c}\n\n注意：{d}\n\n内容量の仮説：アクション {e}、選択箇所 {f}。既存S3以外は本制作数ではありません。' for a,b,c,d,e,f in specs))
+budgets=[dict(stage=s['id'],target_minutes=s['target_minutes'],action_count_hypothesis=specs[i][4],choice_count_hypothesis=specs[i][5],status='design target only, not measured; no mandatory delay to reach target',normal_route_dash='Avoid new mandatory Shift sections' if s['id']!='S3' else 'Keep existing V2 (38 dash-designated sections across whole network); exception to new-stage guideline') for i,s in enumerate(p['stages'])]
+csvout(D/'TimeAndContentHypotheses.csv',budgets)
+# Vector planning-envelope diagram, explicit about the difference from surfaces.
+C=['#b66c43','#d69a3d','#d85878','#4bb3ac','#d885a3','#8d77bb']
+def svg(w,h,title,sub):return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><title>{html.escape(title)}</title><rect width="100%" height="100%" fill="#fbf8fc"/><style>text{{font-family:Meiryo,"Yu Gothic",sans-serif;font-size:18px;fill:#374156}}.title{{font-size:30px;font-weight:bold}}.small{{font-size:14px}}</style>',f'<text x="40" y="48" class="title">{html.escape(title)}</text>',f'<text x="40" y="85">{html.escape(sub)}</text>']
+def text(a,x,y,t,cls=''):a.append(f'<text x="{x:.2f}" y="{y:.2f}"'+(f' class="{cls}"' if cls else '')+'>'+html.escape(str(t))+'</text>')
+def line(a,pts,col,w=2,dash=False):a.append(f'<polyline fill="none" stroke="{col}" stroke-width="{w}"'+(' stroke-dasharray="8 5"' if dash else '')+' points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'"/>')
+def finish(name,a):write(O/'02_Proposal'/name,'\n'.join(a+['</svg>']))
+a=svg(2500,1600,'全体配置 | 現行と構図案Aの水平範囲','同じ縮尺。現行＝攻略アセンブリの描画Bounds、提案＝計画包絡矩形。面積は着地面や密度・落下確率を表しません。')
+for panel,offset in [('current',95),('proposed',1330)]:
+ text(a,offset,145,'現行（実形状の外接範囲）' if panel=='current' else '提案（未承認・計画範囲）')
+ xy=lambda x,z:(offset+(x+390)*1.3,1480-(z+400)*1.3)
+ for tick in range(-350,351,100):line(a,[xy(tick,-380),xy(tick,480)],'#e5dfeb',1);text(a,xy(tick,-380)[0]-10,1530,f'X{tick}','small')
+ for tick in range(-300,401,100):line(a,[xy(-370,tick),xy(350,tick)],'#e5dfeb',1);text(a,offset-45,xy(-370,tick)[1]+5,f'Z{tick}','small')
+ for i,s in enumerate(p['stages']):
+  old=s['current'];mn=s['min'];mx=s['max'];x0=old['route_visual_x_min'] if panel=='current' else mn[0];x1=old['route_visual_x_max'] if panel=='current' else mx[0];z0=old['route_visual_z_min'] if panel=='current' else mn[2];z1=old['route_visual_z_max'] if panel=='current' else mx[2];x,y=xy(x0,z1)
+  a.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{(x1-x0)*1.3:.2f}" height="{(z1-z0)*1.3:.2f}" fill="{C[i]}" fill-opacity="0.10" stroke="{C[i]}" stroke-width="3"/>');text(a,x+8,y+22,s['id'])
+ goal=[-120,480,330] if panel=='current' else p['goal']['proposed_platform'];gx,gy=xy(goal[0],goal[2]);a.append(f'<circle cx="{gx}" cy="{gy}" r="7" fill="#dfb224"/>');text(a,gx+12,gy-8,'GOAL 480m')
+finish('Footprints.svg',a)
+a=svg(2400,1450,'落下の候補列 | 提案構図の水平投影','通常ルートや山体の候補だけを示します。救済用の床・ネット・新規チェックポイントは設けません。')
+xy=lambda x,z:(70+(x+350)*3,1300-(z+390)*2.8)
+for i,s in enumerate(p['stages']):
+ x,y=xy(s['min'][0],s['max'][2]);a.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{(s["max"][0]-s["min"][0])*3:.2f}" height="{(s["max"][2]-s["min"][2])*2.8:.2f}" fill="{C[i]}" fill-opacity="0.08" stroke="{C[i]}" stroke-width="2"/>');text(a,x+8,y+24,s['id'])
+for i,f in enumerate(p['fall_candidates']):
+ x,y=xy(f['origin'][0],f['origin'][2]);a.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="7" fill="#73519b"/>');text(a,x+10,y-10,f['id']);text(a,1730,200+i*175,f['id']+' '+f['type']);text(a,1730,230+i*175,'出発候補 '+str(f['origin']));text(a,1730,260+i*175,'候補高度 '+str(f['expected_height_band'])+'m','small');text(a,1730,290+i*175,'S3の既存面以外は未実装/未検証','small')
+text(a,70,1400,'包絡の重なりは立てる面の重なりではありません。F5は南側の空隙を狙う案で、地上到達を保証する壁は追加しません。')
+finish('FallColumns.svg',a)
+changes='| 境界 | 現行終了 → 次開始 | 提案終了 → 次開始 | 承認 |\n|---|---|---|---|\n'+'\n'.join(f'| {x["id"]} | {x["current_end"]} → {x["current_start"]} | {x["proposed_end"]} → {x["proposed_start"]} | '+('必要' if x['coordinate_change_requires_approval'] else '座標維持')+' |' for x in p['connections'])
+bridge=next(g for g in json.loads(pathlib.Path('GirlsFall_CurrentMapReview/09_MapData/gimmicks.json').read_text(encoding='utf8')) if 'ChocolateBridgeSettings' in g['type']);old_bridge=sum(math.dist([a[k] for k in ('x','y','z')],[b[k] for k in ('x','y','z')]) for a,b in zip(bridge['settings']['Path'],bridge['settings']['Path'][1:]));new_bridge=sum(math.dist(a,b) for f in p['macro_flows'] if f['category']=='bridge' for a,b in zip(f['points'],f['points'][1:]))
+guide=f'''# Candy Kingdom 全体構図案A | フェーズ1・2
+
+**未承認の構図提案です。プレイ可能な改修ステージを制作した資料ではありません。**
+
+## 提案の要点
+
+S3 V2を同座標・同形状で固定し、S1の地上スタート、入口A/B/C、M0〜M7の工房も現在位置で維持します。S1上部の進行先を工房近傍へ戻し、S2を南西の渓谷、S4を東〜北〜西へ折り返す浮遊群島、S5を不揃いな3峰、S6を西門・書庫・東鐘楼・最高主塔の複合城として重ねます。
+
+中央の1本の塔を周回する案ではなく、各ステージの内部形状も同じ階層のコピーにしません。3D図の箱・円柱・円盤は建築/地形/主島の**容積記号**です。特にS4の5円盤は5回のジャンプを意味せず、その間の小足場群は承認後のフェーズ3で設計します。
+
+## 今回実施した範囲
+
+- 現行Simple ZIPのステージ表と撮影元シーンを照合し、一致を確認。開始時点で撮影後の別のゲームマップ変更は見つかりませんでした。
+- 元シーンと5つの生成コード/設定ファイルを `work/world-composition/Backup` にバックアップ。
+- 現行の実Motor・CharacterController・既存反発Prefabを、改修専用のPlayerCalibrationコピーで測定。測定台は実行中だけ作成し削除しました。
+- 全体の範囲、接続座標変更、マクロな進行、落下候補を提案。別のUnity構図専用シーンに容積模型と既存S3/工房の非ゲーム用ミラーを作成しました。
+- S4以降のプレイ可能な再構築・旧ルートの撤去・本アート・本番反映は行っていません。
+
+## Unityで確認するシーン
+
+元シーン：`{p['source_scene']}`
+
+構図専用：`{p['preview_scene']}`
+
+構図専用シーンはCollider 0、MonoBehaviour 0、プレイヤーなしの資料模型です。Sceneビューで確認してください。S3と工房は元の同一位置の見た目を参照ミラーとして置き、Collider/スクリプトはミラー側だけ除去しています。元のS3/工房やPrefabは変更していません。ゲーム内の実ルートを置き換えたのではありません。
+
+## 範囲と高度
+
+歩行面の高度目標は0〜59.3 / 60〜135 / 135〜225 / 225〜305 / 305〜400 / 400〜480mを維持します。形状本体が足面より下にあることは、ステージの攻略高度を下げた意味ではありません。
+
+提案の水平包絡は **475×395m**。現行の攻略アセンブリ描画Boundsの全体包絡は約683.4×822.5mです。矩形面積の試算では約66.6%小さくなりますが、現行は実描画形状、提案は計画範囲なので、同一基準の物理面積や実測密度の改善率ではありません。実足場数・同じ時間での密度・攻略時間はフェーズ3以降に検証します。
+
+各範囲、テーマ、現在位置、提案位置は `03_配置と接続変更.csv`。分岐数や足場数を数合わせで増やす設計はしません。
+
+## 座標の承認が必要な項目
+
+{changes}
+
+最終ゴールTriggerは現在 {p['goal']['current']} → 提案 {p['goal']['proposed_trigger']}。最上部の到達足面480mは維持します。原点のスタートTransformは(−320,0.13,−300)、入口Bは(−270,0,−325)、入口Cは(−175,0,−240)を維持する前提です。
+
+変更が必要なのは3つの接続境界（S1→S2、S4→S5、S5→S6）と最終ゴールです。S2→S3、S3→S4は既存の共有接続座標を維持します。座標変更は模型上の提案であり、現在のゲームシーンへは適用していません。
+
+## 既存資産の活用
+
+- S1：工房の内外探索を残し、他の小街区へ屋根/窓/看板から乗り換える。工房の正解が地上から全て見えるようにはしない。
+- S2：現行橋の記録中心線は約{old_bridge:.1f}m。床・ロープ・支柱・ランタンの意匠とモジュールを再利用し、仮の2スパン合計約{new_bridge:.1f}mに再組立する案です。共有Prefabのスケールを勝手に変えて済ませず、承認後に接続・歩行面・Colliderを再検証します。
+- S3：45分岐、18行き止まり、6下降、4短縮を維持。支持未確認91点を無条件で埋めず、空中の記録点か、立てる面か、着地/よじ登りへの許容差かをフェーズ4で実操作と接触情報により分類します。今回はその91点の新規個別検証は未実施です。
+- S4：回転/移動マカロンは初めから多数動かさず、静止版の経路成立後に少数の試験区間へ投入。乗り移り、追従、よじ登り、時間位相、セーブ復元を検証してから通常ルートへ採用します。
+- S5：3峰の側面・洞内・上部を往復。円筒の模型は山体の占有候補であり、上面を巨大安全床にする提案ではありません。
+- S6：城壁・塔・屋根・内部を複合。最高到達面を480mとし、そこへ達すること自体を最終攻略にする。
+
+## プレイヤー性能の今回の測定
+
+0.02秒刻みの既存Motor入力で、通常3.5m/s、ダッシュ7.0m/s、同高度への通常ジャンプ水平2.380m/ダッシュ4.760m、上昇約1.156mでした。マシュマロは上昇約0.612m、同高度に降下するまでの水平移動は通常1.75m/助走ダッシュ3.50m。グミの上昇は約6.125mです。空中Shiftだけではマシュマロの水平距離は増加しませんでした。
+
+これらは平らな測定台での中心位置の変位で、空白幅、曲面への着地、上りジャンプの最大距離を保証しません。`MovementMeasurements.json`が新規測定結果です。
+
+よじ登りのInspector設定は高さ1.35〜2.10m、最小幅0.70m、所要0.65秒です。最大設定値をそのまま全ての形状に使えるという実測はしていません。初期の配置ルールは通常の上り0.4〜0.9m/空白0.5〜1.0m、同高度の通常空白1.2〜1.6m、RISKの同高度ダッシュ空白2.4〜3.0m程度を仮の出発点とし、曲率/着地幅/高低差ごとに実測して調整します。
+
+新規のダッシュ必須区間は原則RISK/短縮へ。S3は維持が優先されるため既存の38指定区間が例外として残ります。S2の既存ダッシュ必須バウンド区間は高難度分岐として再接続する案で、通常線へ強制しません。
+
+## 時間目標
+
+7/9/10/11/13/10分、合計60分を設計目標として維持します。長い橋や待ち時間で埋めず、選択・観察・踏み切り・着地調整・建物内外の移動に配分します。`TimeAndContentHypotheses.csv`のアクション数は未実測の内容量仮説です。現在のS3は過去の既知経路自動入力で約8分33秒ですが、人間の探索時間ではありません。初見2〜4時間もまだ未検証の目標です。
+
+## 落下候補と根拠
+
+F1：S5の通常の下層へ。F2：S4からS3へ。F3：S5からS4の島の空隙を抜けS3へ。F4：S6からS5へ。F5：南側の空隙を抜け地上へ。F6：S2からS1の新しい上部門の通常屋根へ。
+
+F2のXZでは現行S3の212mの面、F3のXZでは現行S3の174mの面に鉛直Rayが当たりました。これは既存通常ルートの存在確認のみです。未来の上層の空隙、横速度、壁との接触、途中の足場を含む落下挙動の保証ではありません。F1/F4/F6の対象は未実装の通常攻略面候補、F5の地上到達も未検証です。受け止め専用の足場・透明壁・新規チェックポイントは作りません。
+
+## 干渉と既存機能の保護
+
+S3の移動/着地面から頭上3mの身体クリアランスと、既存カメラが回り込む空間を新しいS2/S4形状・景観で塞がないことを局所接続の条件にします。S3出口225mには上からマカロンの底を被せず、受け面を同高度にし、既存出口パッドとの重複Colliderを避けます。物理Colliderだけでなく、以前問題となったColliderなし景観の遮蔽も検査します。
+
+通常の移動/ジャンプ/ダッシュ/よじ登り/カメラ、反発、「いいね！」、HUD、交換所、設置足場、手動復帰、タイトル/ADVは変更しません。地上自動復帰の距離100m・待機2秒・猶予3秒、復帰判定エリア/除外エリアも維持します。
+
+**保存互換性の注意**：このV2検証コピーは本番保存を行わないプレビューです。将来の座標変更を本番へ反映する際は、古いプレイヤー位置、設置足場のシーン識別/座標、ゴール参照の版管理・移行方針が必要です。今回は移行や保存データ初期化を実装しません。検証シーンと本番を分離し、本番反映前にこの点を別途確認します。
+
+## 承認後の工程
+
+S4→S5→S6→S2→S1→S3の必要箇所の順で、実ゲーム用には元V2を複製した別のGrayboxシーンを使います。このColliderなし構図模型をプレイ可能ステージの下地にして旧ルートを重ねることはしません。
+
+生成処理はステージごとの所有Rootを明示し、置換済み旧Rootを同じ再生成で復活させない構造にします。共有Prefab/元モデルは削除せず、検証用の派生データを専用フォルダに保持。各ステージで旧ルート撤去と不要Colliderの確認、通常/RISKの実操作、転落/カメラ、保存機能の回帰を段階的に行います。
+
+今回未実施：プレイ可能な再構築、移動足場の新規採用/位相試験、91+3支持未確認点の個別操作、全コース走破、新ルートの所要時間、実落下分布、初見探索、描画FPS/保存ロードの最終回帰、本番反映。
+
+## 承認していただきたい範囲
+
+構図案Aの配置範囲、3境界と最終ゴールの座標変更方針、S3/工房/入口の維持、橋の再組立、S4〜S6の異なる攻略テーマを確認してください。承認まではフェーズ3のステージ再構築へ進みません。
+'''
+write(I/'01_構図案A_説明と承認項目.md',guide)
+write(O/'README.md','# Girls Fall | 全体構図 フェーズ1・2\n\n**未承認・非プレイアブルな構図提案です。**\n\n最初に [説明と承認項目](00_重要資料/01_構図案A_説明と承認項目.md) と [画像一覧](Review.html) を開いてください。\n\n現在のゲームマップは変更していません。構図専用Unityシーンは `'+p['preview_scene']+'`。フェーズ3は承認待ちです。\n')
+page=['<!doctype html><html lang="ja"><meta charset="utf-8"><title>Candy Kingdom 全体構図案A</title><style>body{font:17px Meiryo,sans-serif;background:#faf6fc;color:#433449;margin:24px}img{max-width:100%}figure{margin:0 0 24px}figcaption{background:white;padding:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}a{color:#77518f}</style><h1>Candy Kingdom 全体構図案A | 承認前</h1><p>容積模型と移動方針です。実装済みの新ルートではありません。<a href="00_重要資料/01_構図案A_説明と承認項目.md">説明・承認項目</a> / <a href="00_重要資料/04_承認対象の座標変更.csv">座標変更表</a></p><div class="grid">']
+for f in sorted((O/'02_Proposal').glob('*.png')):
+ rel=f.relative_to(O).as_posix();page.append(f'<figure><a href="{rel}"><img loading="lazy" src="{rel}"></a><figcaption>{f.name}</figcaption></figure>')
+page.append('</div><h2>同じカメラでの比較</h2><div class="grid">')
+for v in ['3DFront','Top','Front','Left']:
+ for kind in ['Current','Proposed']:
+  rel=f'03_Comparisons/{kind}_{v}.png';page.append(f'<figure><a href="{rel}"><img loading="lazy" src="{rel}"></a><figcaption>{kind} / {v}</figcaption></figure>')
+page.append('</div></html>');write(O/'Review.html','\n'.join(page))
+source=D/'Source';source.mkdir(exist_ok=True)
+for f in pathlib.Path('work/world-composition').iterdir():
+ if f.is_file() and f.suffix in ['.py','.cs','.ps1']:shutil.copyfile(f,source/f.name)
+print('Report generated; old bridge',old_bridge,'proposed spans',new_bridge,'source protected')

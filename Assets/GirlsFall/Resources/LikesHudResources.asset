@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bce8d8e377fa4f40968bd6ee73805bd, type: 3}
+  m_Name: LikesHudResources
+  m_EditorClassIdentifier: Assembly-CSharp::GirlsFall.LikesHudResources
+  font: {fileID: 12800000, guid: 8ad084e24f4165443833d81c8892ed6b, type: 3}

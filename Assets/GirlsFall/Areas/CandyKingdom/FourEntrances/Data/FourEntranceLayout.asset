@@ -1,0 +1,1658 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb9348f6151a6a4984be2da862f0970, type: 3}
+  m_Name: FourEntranceLayout
+  m_EditorClassIdentifier: Assembly-CSharp::GirlsFall.FourEntrances.FourEntranceLayout
+  originalScene: Assets/GirlsFall/Areas/CandyKingdom/Scenes/CandyKingdom_Area01_Graybox.unity
+  routes:
+  - letter: A
+    displayName: "\u30AD\u30E3\u30F3\u30C7\u30A3\u5E83\u5834"
+    ground: {x: -320, y: 0, z: -300}
+    color: {r: 1, g: 0.5, b: 0.7, a: 1}
+    nodes:
+    - position: {x: -320, y: 0, z: -300}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.1961, y: 0, z: -302.97235}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.3597, y: 0, z: -305.9467}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.48828, y: 0.0059670745, z: -308.9227}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.57822, y: 0.23404542, z: -311.90018}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.6278, y: 0.7223964, z: -314.87857}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.6338, y: 1.3745333, z: -317.85736}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.5925, y: 2.09397, z: -320.83585}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.50003, y: 2.784219, z: -323.8132}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.351, y: 3.3487942, z: -326.78827}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320.13992, y: 3.6912093, z: -329.75955}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -319.86118, y: 3.75, z: -332.72522}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -319.50537, y: 3.75, z: -335.68265}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -319.064, y: 3.75, z: -338.62845}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -318.5255, y: 3.8724608, z: -341.55804}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -317.8762, y: 4.2831445, z: -344.46503}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -317.09674, y: 4.8904204, z: -347.33975}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -316.16702, y: 5.5978007, z: -350.1693}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -315.05807, y: 6.3087997, z: -352.93332}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -313.73648, y: 6.9269295, z: -355.60187}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -312.15836, y: 7.355705, z: -358.1266}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -310.27832, y: 7.5, z: -360.434}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -308.06134, y: 7.5, z: -362.4177}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -305.508, y: 7.5, z: -363.94125}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -302.68787, y: 7.5447555, z: -364.88132}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -299.73102, y: 7.8666186, z: -365.19443}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -296.76724, y: 8.41788, z: -364.93762}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -293.87875, y: 9.10205, z: -364.21976}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -291.1014, y: 9.822643, z: -363.1469}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -288.44305, y: 10.483176, z: -361.80496}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -285.89746, y: 10.987158, z: -360.25912}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -283.45596, y: 11.238103, z: -358.5533}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -281.10754, y: 11.25, z: -356.7212}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -278.8439, y: 11.25, z: -354.78522}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -276.6554, y: 11.254724, z: -352.76462}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -274.5348, y: 11.476612, z: -350.67282}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -272.47568, y: 11.960703, z: -348.52042}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -270.47333, y: 12.61051, z: -346.31503}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -268.52164, y: 13.329546, z: -344.06473}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -266.6174, y: 14.021324, z: -341.77408}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -264.757, y: 14.589358, z: -339.4477}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -262.9369, y: 14.937162, z: -337.08963}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -261.1544, y: 15, z: -334.70303}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -259.407, y: 15, z: -332.29056}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -257.6925, y: 15, z: -329.8546}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -256.00977, y: 15, z: -327.39667}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -254.35603, y: 15, z: -324.91907}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -252.7295, y: 15, z: -322.4235}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -251.8293, y: 15, z: -323.5602}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -250.26454, y: 15.625, z: -325.5361}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -250.0509, y: 15.625, z: -326.25504}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -249.29657, y: 16.25, z: -328.79337}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -249.11702, y: 16.25, z: -329.52155}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -248.48264, y: 17.8, z: -332.09448}
+      jump: 1
+      mantle: 1
+      width: 2.6
+    - position: {x: -248.24838, y: 17.8, z: -332.80695}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -247.42181, y: 17.5, z: -335.3209}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -246.92258, y: 17.5, z: -335.88058}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -245.22287, y: 18.125, z: -337.7861}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -244.48766, y: 18.125, z: -337.63788}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -241.98459, y: 18.75, z: -337.13327}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -241.36969, y: 18.75, z: -336.70386}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -239.20009, y: 19.375, z: -335.18866}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -238.61954, y: 19.375, z: -334.71384}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -236.5683, y: 20, z: -333.03613}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -235.96602, y: 20, z: -332.58917}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -233.83954, y: 20, z: -331.0111}
+      jump: 1
+      mantle: 0
+      width: 2.6
+    - position: {x: -233.11426, y: 20, z: -330.82013}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -230, y: 20, z: -330}
+      jump: 1
+      mantle: 0
+      width: 4
+  - letter: B
+    displayName: "\u30AF\u30C3\u30AD\u30FC\u63A1\u6398\u5834"
+    ground: {x: -350, y: 0, z: 10}
+    color: {r: 0.93, g: 0.68, b: 0.32, a: 1}
+    nodes:
+    - position: {x: -350, y: 0, z: 10}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 0, z: 8.55}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 0.65, z: 6.6}
+      jump: 1
+      mantle: 0
+      width: 2.8
+    - position: {x: -350, y: 0.65, z: 5.75}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 1.3, z: 3.1999998}
+      jump: 1
+      mantle: 0
+      width: 2.8
+    - position: {x: -350, y: 1.3, z: 2.35}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 2.85, z: -0.20000076}
+      jump: 1
+      mantle: 1
+      width: 2.8
+    - position: {x: -350, y: 2.85, z: -1.0500007}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 3.45, z: -3.6000004}
+      jump: 1
+      mantle: 0
+      width: 2.8
+    - position: {x: -350, y: 3.952174, z: -6.4260874}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 4.454348, z: -9.252174}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 4.956522, z: -12.078261}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 5.458696, z: -14.904348}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 5.9608693, z: -17.730434}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 6.4630437, z: -20.556522}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 6.965217, z: -23.382608}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 7.4673915, z: -26.208696}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 7.9695654, z: -29.034782}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 8.471739, z: -31.860868}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 8.973913, z: -34.686954}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 9.476087, z: -37.513042}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 9.978261, z: -40.33913}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 10.480434, z: -43.165215}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 10.982609, z: -45.991306}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 11.484783, z: -48.81739}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 11.986957, z: -51.64348}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 12.48913, z: -54.469563}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 12.991304, z: -57.29565}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 13.493478, z: -60.121735}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 13.995652, z: -62.947826}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 14.497827, z: -65.77391}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 15, z: -68.6}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -350, y: 15, z: -70}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -345, y: 15, z: -75}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -340, y: 15, z: -80}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -335, y: 15, z: -85}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -330, y: 15, z: -90}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -325, y: 15, z: -95}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -320, y: 15, z: -100}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -315, y: 15, z: -105}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -310, y: 15, z: -110}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -305, y: 15, z: -115}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -300, y: 15, z: -120}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -300, y: 15, z: -125}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -300, y: 15, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -295, y: 15, z: -135}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -290, y: 15, z: -140}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -285, y: 15, z: -145}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -280, y: 15, z: -150}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -275, y: 15, z: -155}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -270, y: 15, z: -160}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -265, y: 15, z: -165}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -260, y: 15, z: -170}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -255, y: 15, z: -175}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -250, y: 15, z: -180}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -245, y: 15, z: -185}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -190}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -195}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -200}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -205}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -210}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -215}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -220}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -225}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -230}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -235}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -240, y: 15, z: -245}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -235, y: 15, z: -250}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -235, y: 15, z: -255}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -235, y: 15, z: -260}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -230, y: 15, z: -265}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -230, y: 15, z: -270}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -225, y: 15, z: -275}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -225, y: 15, z: -280}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -220, y: 15, z: -285}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -220, y: 15, z: -290}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -215, y: 15, z: -295}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -215, y: 15, z: -300}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -215, y: 15, z: -305}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -210, y: 15, z: -310}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -211.97081, y: 15.555555, z: -311.9708}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -213.94162, y: 16.11111, z: -313.94162}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -215.91241, y: 16.666666, z: -315.9124}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -217.88322, y: 17.222221, z: -317.8832}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -219.85403, y: 17.777779, z: -319.85403}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -221.82484, y: 18.333334, z: -321.82483}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -223.79564, y: 18.88889, z: -323.79562}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -225.76645, y: 19.444445, z: -325.76645}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -227.73726, y: 20, z: -327.73724}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -228.86862, y: 20, z: -328.86862}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -230, y: 20, z: -330}
+      jump: 0
+      mantle: 0
+      width: 3.6
+  - letter: C
+    displayName: "\u30C1\u30E7\u30B3\u30EC\u30FC\u30C8\u5DE5\u623F"
+    ground: {x: 200, y: 0, z: -130}
+    color: {r: 0.38, g: 0.76, b: 0.74, a: 1}
+    nodes:
+    - position: {x: 200, y: 0, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 197.17334, y: 0.53333336, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 194.34666, y: 1.0666667, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 191.52, y: 1.6, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 188.69333, y: 2.1333334, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 185.86667, y: 2.6666667, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 183.04001, y: 3.2, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 180.21333, y: 3.7333333, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 177.38667, y: 4.266667, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 174.56, y: 4.8, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 171.73334, y: 5.3333335, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 168.90668, y: 5.866667, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 166.08, y: 6.4, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 163.25334, y: 6.9333334, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 160.42667, y: 7.4666667, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 157.6, y: 8, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 155, y: 8, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 153.55, y: 8, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 150, y: 8, z: -130}
+      jump: 1
+      mantle: 0
+      width: 4
+    - position: {x: 147.1875, y: 8.4375, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 144.375, y: 8.875, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 141.5625, y: 9.3125, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 138.75, y: 9.75, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 135.9375, y: 10.1875, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 133.125, y: 10.625, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 130.3125, y: 11.0625, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 127.5, y: 11.5, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 124.6875, y: 11.9375, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 121.875, y: 12.375, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 119.0625, y: 12.8125, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 116.25, y: 13.25, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 113.4375, y: 13.6875, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 110.625, y: 14.125, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 107.8125, y: 14.5625, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 105, y: 15, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 100, y: 15, z: -135}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 95, y: 15, z: -140}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 90, y: 15, z: -145}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 85, y: 15, z: -150}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 80, y: 15, z: -155}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 75, y: 15, z: -160}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 70, y: 15, z: -165}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 65, y: 15, z: -170}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 60, y: 15, z: -175}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 55, y: 15, z: -180}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 50, y: 15, z: -180}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 45, y: 15, z: -180}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 40, y: 15, z: -185}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 35, y: 15, z: -190}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 30, y: 15, z: -195}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 25, y: 15, z: -200}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 20, y: 15, z: -205}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 15, y: 15, z: -210}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 10, y: 15, z: -215}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 5, y: 15, z: -220}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: 0, y: 15, z: -225}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -5, y: 15, z: -230}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -10, y: 15, z: -235}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -20, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -25, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -30, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -35, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -40, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -45, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -50, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -55, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -60, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -65, y: 15, z: -245}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -70, y: 15, z: -245}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -75, y: 15, z: -250}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -80, y: 15, z: -250}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -85, y: 15, z: -255}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -90, y: 15, z: -255}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -95, y: 15, z: -260}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -100, y: 15, z: -260}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -105, y: 15, z: -260}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -110, y: 15, z: -265}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -115, y: 15, z: -265}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -120, y: 15, z: -270}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -270}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -130, y: 15, z: -275}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -135, y: 15, z: -275}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -140, y: 15, z: -280}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -145, y: 15, z: -280}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -150, y: 15, z: -280}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -155, y: 15, z: -285}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -160, y: 15, z: -285}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -165, y: 15, z: -290}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -290}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -175, y: 15, z: -295}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -180, y: 15, z: -295}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -185, y: 15, z: -300}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -190, y: 15, z: -300}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -195, y: 15, z: -305}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -200, y: 15, z: -305}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -205, y: 15, z: -310}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -210, y: 15, z: -310}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -211.97081, y: 15.555555, z: -311.9708}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -213.94162, y: 16.11111, z: -313.94162}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -215.91241, y: 16.666666, z: -315.9124}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -217.88322, y: 17.222221, z: -317.8832}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -219.85403, y: 17.777779, z: -319.85403}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -221.82484, y: 18.333334, z: -321.82483}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -223.79564, y: 18.88889, z: -323.79562}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -225.76645, y: 19.444445, z: -325.76645}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -227.73726, y: 20, z: -327.73724}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -228.86862, y: 20, z: -328.86862}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -230, y: 20, z: -330}
+      jump: 0
+      mantle: 0
+      width: 3.6
+  - letter: D
+    displayName: "\u30DE\u30AB\u30ED\u30F3\u5EAD\u5712"
+    ground: {x: -15, y: 0, z: 230}
+    color: {r: 0.74, g: 0.58, b: 0.88, a: 1}
+    nodes:
+    - position: {x: -15, y: 0, z: 230}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 0, z: 228.55}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 0.65, z: 226.2}
+      jump: 1
+      mantle: 0
+      width: 3.2
+    - position: {x: -15, y: 0.65, z: 225.15}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 1.3, z: 222.4}
+      jump: 1
+      mantle: 0
+      width: 3.2
+    - position: {x: -15, y: 1.3, z: 221.34999}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 1.95, z: 218.6}
+      jump: 1
+      mantle: 0
+      width: 3.2
+    - position: {x: -15, y: 1.95, z: 217.55}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 2.6, z: 214.8}
+      jump: 1
+      mantle: 0
+      width: 3.2
+    - position: {x: -15, y: 3.1391304, z: 211.97392}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 3.6782608, z: 209.14783}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 4.217391, z: 206.32175}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 4.7565217, z: 203.49565}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 5.295652, z: 200.66957}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 5.8347826, z: 197.84348}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 6.373913, z: 195.0174}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 6.9130435, z: 192.1913}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 7.4521737, z: 189.36522}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 7.991304, z: 186.53914}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 8.530435, z: 183.71304}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 9.069565, z: 180.88696}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 9.608695, z: 178.06087}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 10.147826, z: 175.23479}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 10.686956, z: 172.40869}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 11.226087, z: 169.58261}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 11.765218, z: 166.75653}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 12.304348, z: 163.93044}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 12.843478, z: 161.10435}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 13.382608, z: 158.27826}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 13.92174, z: 155.45218}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 14.46087, z: 152.62608}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 15, z: 149.8}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -15, y: 15, z: 150}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -20, y: 15, z: 145}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -25, y: 15, z: 140}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -25, y: 15, z: 135}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -30, y: 15, z: 130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -30, y: 15, z: 125}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -35, y: 15, z: 120}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -40, y: 15, z: 115}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -45, y: 15, z: 110}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -50, y: 15, z: 105}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -55, y: 15, z: 100}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -60, y: 15, z: 95}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -65, y: 15, z: 90}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -70, y: 15, z: 85}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -75, y: 15, z: 80}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -80, y: 15, z: 75}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -85, y: 15, z: 70}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -90, y: 15, z: 65}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -95, y: 15, z: 60}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -100, y: 15, z: 55}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -105, y: 15, z: 50}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -110, y: 15, z: 45}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -115, y: 15, z: 40}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -120, y: 15, z: 35}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 30}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 25}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 20}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 15}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 10}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 5}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: 0}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -5}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -10}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -15}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -20}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -25}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -30}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -35}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -40}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -45}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -50}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -55}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -60}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -65}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -70}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -75}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -80}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -85}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -90}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -95}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -125, y: 15, z: -100}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -130, y: 15, z: -105}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -135, y: 15, z: -110}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -140, y: 15, z: -115}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -145, y: 15, z: -120}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -150, y: 15, z: -125}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -155, y: 15, z: -130}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -160, y: 15, z: -135}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -165, y: 15, z: -140}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -145}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -150}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -155}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -160}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -165}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -170}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -175}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -180}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -185}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -190}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -195}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -200}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -205}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -210}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -215}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -220}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -170, y: 15, z: -225}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -175, y: 15, z: -230}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -175, y: 15, z: -235}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -180, y: 15, z: -240}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -180, y: 15, z: -245}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -185, y: 15, z: -250}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -185, y: 15, z: -255}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -185, y: 15, z: -260}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -190, y: 15, z: -265}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -190, y: 15, z: -270}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -195, y: 15, z: -275}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -195, y: 15, z: -280}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -200, y: 15, z: -285}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -200, y: 15, z: -290}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -205, y: 15, z: -295}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -205, y: 15, z: -300}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -210, y: 15, z: -305}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -210, y: 15, z: -310}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -211.97081, y: 15.555555, z: -311.9708}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -213.94162, y: 16.11111, z: -313.94162}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -215.91241, y: 16.666666, z: -315.9124}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -217.88322, y: 17.222221, z: -317.8832}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -219.85403, y: 17.777779, z: -319.85403}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -221.82484, y: 18.333334, z: -321.82483}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -223.79564, y: 18.88889, z: -323.79562}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -225.76645, y: 19.444445, z: -325.76645}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -227.73726, y: 20, z: -327.73724}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -228.86862, y: 20, z: -328.86862}
+      jump: 0
+      mantle: 0
+      width: 3.6
+    - position: {x: -230, y: 20, z: -330}
+      jump: 0
+      mantle: 0
+      width: 3.6
+  commonPlaza: {x: -210, y: 15, z: -310}
+  existingJoin: {x: -230, y: 20, z: -330}

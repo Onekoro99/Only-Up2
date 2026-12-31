@@ -1,0 +1,86 @@
+[
+  {
+    "name": "ChocolateRock_A",
+    "LOD0": 380,
+    "LOD1": 158
+  },
+  {
+    "name": "ChocolateRock_B",
+    "LOD0": 380,
+    "LOD1": 158
+  },
+  {
+    "name": "ChocolateRock_C",
+    "LOD0": 380,
+    "LOD1": 158
+  },
+  {
+    "name": "SpongeLayer",
+    "LOD0": 252,
+    "LOD1": 104
+  },
+  {
+    "name": "CreamLayer",
+    "LOD0": 876,
+    "LOD1": 366
+  },
+  {
+    "name": "ChocolateLedge",
+    "COL": 60,
+    "LOD0": 188,
+    "LOD1": 78
+  },
+  {
+    "name": "CakePlatform",
+    "COL": 60,
+    "LOD0": 2736,
+    "LOD1": 1149
+  },
+  {
+    "name": "CookiePlatform",
+    "COL": 60,
+    "LOD0": 612,
+    "LOD1": 256
+  },
+  {
+    "name": "MacaronPlatform",
+    "COL": 60,
+    "LOD0": 692,
+    "LOD1": 290
+  },
+  {
+    "name": "WhippedCream",
+    "LOD0": 528,
+    "LOD1": 221
+  },
+  {
+    "name": "Strawberry",
+    "LOD0": 1040,
+    "LOD1": 436
+  },
+  {
+    "name": "CandyTree",
+    "LOD0": 1552,
+    "LOD1": 651
+  },
+  {
+    "name": "CloudCluster",
+    "LOD0": 2016,
+    "LOD1": 846
+  },
+  {
+    "name": "FloatingIsland",
+    "LOD0": 1108,
+    "LOD1": 465
+  },
+  {
+    "name": "RainbowBridge",
+    "LOD0": 2820,
+    "LOD1": 1184
+  },
+  {
+    "name": "SugarCastle",
+    "LOD0": 2438,
+    "LOD1": 1022
+  }
+]

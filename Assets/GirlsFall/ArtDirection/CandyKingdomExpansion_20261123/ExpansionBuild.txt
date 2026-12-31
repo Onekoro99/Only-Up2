@@ -1,0 +1,6 @@
+S2_BiscuitRavine: 58 scenery instances
+S3_CocoaHighlands: 53 scenery instances
+S4_MacaronGardens: 67 scenery instances
+S5_WhippedCakePeaks: 67 scenery instances
+S6_RoyalConfectionery: 67 scenery instances
+Added=348, overlaps rejected=20, no gameplay colliders added

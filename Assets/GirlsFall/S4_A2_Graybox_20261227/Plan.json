@@ -1,0 +1,2768 @@
+{
+  "source_scene": "Assets/GirlsFall/S3CandyMaze_Redesign_V2/Scenes/CandyKingdom_S3CandyLabyrinth_V2.unity",
+  "scene": "Assets/GirlsFall/S4_A2_Graybox_20261227/Scenes/CandyKingdom_S4_A2_Playable.unity",
+  "entry": [
+    80,
+    225,
+    -160
+  ],
+  "exit": [
+    -95,
+    305,
+    -60
+  ],
+  "nodes": [
+    {
+      "id": "ENTRY_S3",
+      "top": [
+        80,
+        225,
+        -160
+      ],
+      "kind": "existing",
+      "width": 2.1,
+      "depth": 2.1,
+      "tilt": 0,
+      "section": "S3 exit unchanged",
+      "rest": true
+    },
+    {
+      "id": "SAFE_00_01",
+      "top": [
+        83.0304,
+        225.6667,
+        -158.485
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 0",
+      "rest": false
+    },
+    {
+      "id": "SAFE_00_02",
+      "top": [
+        85.9633,
+        226.3333,
+        -156.84
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 7,
+      "section": "Varied section 0",
+      "rest": false
+    },
+    {
+      "id": "SAFE_00_03",
+      "top": [
+        88.0,
+        227.0,
+        -154.0
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 0",
+      "rest": false
+    },
+    {
+      "id": "SAFE_00_04",
+      "top": [
+        90.0367,
+        227.6667,
+        -151.16
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 0",
+      "rest": false
+    },
+    {
+      "id": "SAFE_00_05",
+      "top": [
+        92.9696,
+        228.3333,
+        -149.515
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 0",
+      "rest": false
+    },
+    {
+      "id": "SAFE_00_06",
+      "top": [
+        96.0,
+        229.0,
+        -148.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 0",
+      "rest": true
+    },
+    {
+      "id": "SAFE_01_01",
+      "top": [
+        98.894,
+        229.6667,
+        -146.288
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 1",
+      "rest": false
+    },
+    {
+      "id": "SAFE_01_02",
+      "top": [
+        101.6825,
+        230.3333,
+        -144.4542
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 7,
+      "section": "Varied section 1",
+      "rest": false
+    },
+    {
+      "id": "SAFE_01_03",
+      "top": [
+        103.5,
+        231.0,
+        -141.5
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 1",
+      "rest": false
+    },
+    {
+      "id": "SAFE_01_04",
+      "top": [
+        105.3175,
+        231.6667,
+        -138.5458
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 1",
+      "rest": false
+    },
+    {
+      "id": "SAFE_01_05",
+      "top": [
+        108.106,
+        232.3333,
+        -136.712
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 1",
+      "rest": false
+    },
+    {
+      "id": "SAFE_01_06",
+      "top": [
+        111.0,
+        233.0,
+        -135.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 1",
+      "rest": true
+    },
+    {
+      "id": "GUMMY_2",
+      "top": [
+        113.901,
+        233.0,
+        -132.7034
+      ],
+      "kind": "gummy",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Existing 6.125m bear launch",
+      "rest": false
+    },
+    {
+      "id": "GUMMY_2_CATCH",
+      "top": [
+        117.2724,
+        238.0,
+        -130.0344
+      ],
+      "kind": "macaron",
+      "width": 3.2,
+      "depth": 3.2,
+      "tilt": 0,
+      "section": "Bear catch",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_01",
+      "top": [
+        120.1382,
+        238.5667,
+        -128.4504
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 2",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_02",
+      "top": [
+        123.0862,
+        239.1333,
+        -126.9704
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 7,
+      "section": "Varied section 2",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_03",
+      "top": [
+        125.2855,
+        239.7,
+        -124.5446
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 2",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_04",
+      "top": [
+        126.9869,
+        241.3,
+        -121.4898
+      ],
+      "kind": "wafer",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 2",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_05",
+      "top": [
+        129.1862,
+        241.8667,
+        -119.064
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 2",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_06",
+      "top": [
+        132.1342,
+        242.4333,
+        -117.584
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 2",
+      "rest": false
+    },
+    {
+      "id": "SAFE_02_07",
+      "top": [
+        135.0,
+        243.0,
+        -116.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 2",
+      "rest": true
+    },
+    {
+      "id": "SAFE_03_01",
+      "top": [
+        138.4418,
+        243.45,
+        -116.5292
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_02",
+      "top": [
+        141.8554,
+        243.9,
+        -117.3773
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 7,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_03",
+      "top": [
+        145.268,
+        244.35,
+        -118.2345
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_04",
+      "top": [
+        148.7099,
+        244.8,
+        -118.7637
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_05",
+      "top": [
+        152.1979,
+        245.25,
+        -118.7737
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_06",
+      "top": [
+        155.7272,
+        245.7,
+        -118.3194
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_07",
+      "top": [
+        159.2728,
+        247.3,
+        -117.6806
+      ],
+      "kind": "wafer",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_08",
+      "top": [
+        162.8021,
+        247.75,
+        -117.2263
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_09",
+      "top": [
+        166.2901,
+        248.2,
+        -117.2363
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_10",
+      "top": [
+        169.732,
+        248.65,
+        -117.7655
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_11",
+      "top": [
+        173.1446,
+        249.1,
+        -118.6227
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_12",
+      "top": [
+        176.5582,
+        249.55,
+        -119.4708
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 7,
+      "section": "Varied section 3",
+      "rest": false
+    },
+    {
+      "id": "SAFE_03_13",
+      "top": [
+        180.0,
+        250.0,
+        -120.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 3",
+      "rest": true
+    },
+    {
+      "id": "GUMMY_4",
+      "top": [
+        179.8655,
+        250.0,
+        -116.3024
+      ],
+      "kind": "gummy",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Existing 6.125m bear launch",
+      "rest": false
+    },
+    {
+      "id": "GUMMY_4_CATCH",
+      "top": [
+        179.7093,
+        255.0,
+        -112.0053
+      ],
+      "kind": "macaron",
+      "width": 3.2,
+      "depth": 3.2,
+      "tilt": 0,
+      "section": "Bear catch",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_01",
+      "top": [
+        179.8001,
+        255.5333,
+        -108.3814
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_02",
+      "top": [
+        180.2107,
+        256.0667,
+        -104.7459
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 7,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_03",
+      "top": [
+        180.6306,
+        256.6,
+        -101.1101
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_04",
+      "top": [
+        180.7214,
+        257.1333,
+        -97.4862
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_05",
+      "top": [
+        180.2911,
+        257.6667,
+        -93.8813
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_06",
+      "top": [
+        179.3952,
+        258.2,
+        -90.2933
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_07",
+      "top": [
+        178.3141,
+        259.8,
+        -86.712
+      ],
+      "kind": "wafer",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_08",
+      "top": [
+        177.4182,
+        260.3333,
+        -83.124
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_09",
+      "top": [
+        176.9879,
+        260.8667,
+        -79.5191
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_10",
+      "top": [
+        177.0787,
+        261.4,
+        -75.8952
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_11",
+      "top": [
+        177.4986,
+        261.9333,
+        -72.2594
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_12",
+      "top": [
+        177.9092,
+        262.4667,
+        -68.6239
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 7,
+      "section": "Varied section 4",
+      "rest": false
+    },
+    {
+      "id": "SAFE_04_13",
+      "top": [
+        178.0,
+        263.0,
+        -65.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 4",
+      "rest": true
+    },
+    {
+      "id": "SAFE_05_01",
+      "top": [
+        175.2148,
+        262.5,
+        -62.5071
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_02",
+      "top": [
+        172.6612,
+        262.0,
+        -59.6984
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 7,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_03",
+      "top": [
+        169.91,
+        261.5,
+        -57.1591
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_04",
+      "top": [
+        166.6612,
+        261.0,
+        -55.2984
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_05",
+      "top": [
+        163.0,
+        260.5,
+        -54.0
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_06",
+      "top": [
+        159.3388,
+        260.0,
+        -52.7016
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_07",
+      "top": [
+        156.09,
+        259.5,
+        -50.8409
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 7,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_08",
+      "top": [
+        153.3388,
+        259.0,
+        -48.3016
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_09",
+      "top": [
+        150.7852,
+        258.5,
+        -45.4929
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": false
+    },
+    {
+      "id": "SAFE_05_10",
+      "top": [
+        148.0,
+        258.0,
+        -43.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 5",
+      "rest": true
+    },
+    {
+      "id": "GUMMY_6",
+      "top": [
+        144.8429,
+        258.0,
+        -44.9294
+      ],
+      "kind": "gummy",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Existing 6.125m bear launch",
+      "rest": false
+    },
+    {
+      "id": "GUMMY_6_CATCH",
+      "top": [
+        141.1737,
+        263.0,
+        -47.1716
+      ],
+      "kind": "macaron",
+      "width": 3.2,
+      "depth": 3.2,
+      "tilt": 0,
+      "section": "Bear catch",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_01",
+      "top": [
+        137.9406,
+        263.6714,
+        -48.9492
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_02",
+      "top": [
+        134.5686,
+        264.3429,
+        -50.4996
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 7,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_03",
+      "top": [
+        131.156,
+        265.0143,
+        -51.9833
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_04",
+      "top": [
+        127.8233,
+        265.6857,
+        -53.5979
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_05",
+      "top": [
+        124.667,
+        266.3571,
+        -55.5011
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_06",
+      "top": [
+        121.7212,
+        267.0286,
+        -57.749
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_07",
+      "top": [
+        118.9437,
+        267.7,
+        -60.272
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 7,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_08",
+      "top": [
+        116.23,
+        269.3,
+        -62.8996
+      ],
+      "kind": "wafer",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_09",
+      "top": [
+        113.4525,
+        269.9714,
+        -65.4226
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_10",
+      "top": [
+        110.5067,
+        270.6429,
+        -67.6705
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_11",
+      "top": [
+        107.3504,
+        271.3143,
+        -69.5737
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_12",
+      "top": [
+        104.0177,
+        271.9857,
+        -71.1883
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 7,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_13",
+      "top": [
+        100.6051,
+        272.6571,
+        -72.672
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_14",
+      "top": [
+        97.2331,
+        273.3286,
+        -74.2224
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": false
+    },
+    {
+      "id": "SAFE_06_15",
+      "top": [
+        94.0,
+        274.0,
+        -76.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 6",
+      "rest": true
+    },
+    {
+      "id": "SAFE_07_01",
+      "top": [
+        90.5106,
+        274.6727,
+        -76.7516
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_02",
+      "top": [
+        86.9234,
+        275.3455,
+        -77.1688
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 7,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_03",
+      "top": [
+        83.3527,
+        276.0182,
+        -77.6427
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_04",
+      "top": [
+        79.912,
+        276.6909,
+        -78.5604
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_05",
+      "top": [
+        76.6453,
+        277.3636,
+        -80.073
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_06",
+      "top": [
+        73.5,
+        278.0364,
+        -82.0
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_07",
+      "top": [
+        70.3547,
+        279.6364,
+        -83.927
+      ],
+      "kind": "wafer",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_08",
+      "top": [
+        67.088,
+        280.3091,
+        -85.4396
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_09",
+      "top": [
+        63.6473,
+        280.9818,
+        -86.3573
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_10",
+      "top": [
+        60.0766,
+        281.6545,
+        -86.8312
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_11",
+      "top": [
+        56.4894,
+        282.3273,
+        -87.2484
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": false
+    },
+    {
+      "id": "SAFE_07_12",
+      "top": [
+        53.0,
+        283.0,
+        -88.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 7",
+      "rest": true
+    },
+    {
+      "id": "SAFE_08_01",
+      "top": [
+        49.6874,
+        283.6727,
+        -86.263
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_02",
+      "top": [
+        46.5148,
+        284.3455,
+        -84.207
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 7,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_03",
+      "top": [
+        43.3185,
+        285.0182,
+        -82.2051
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_04",
+      "top": [
+        39.9363,
+        285.6909,
+        -80.6265
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_05",
+      "top": [
+        36.305,
+        286.3636,
+        -79.6156
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_06",
+      "top": [
+        32.5,
+        287.0364,
+        -79.0
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_07",
+      "top": [
+        28.695,
+        288.6364,
+        -78.3844
+      ],
+      "kind": "wafer",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_08",
+      "top": [
+        25.0637,
+        289.3091,
+        -77.3735
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_09",
+      "top": [
+        21.6815,
+        289.9818,
+        -75.7949
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_10",
+      "top": [
+        18.4852,
+        290.6545,
+        -73.793
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_11",
+      "top": [
+        15.3126,
+        291.3273,
+        -71.737
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": false
+    },
+    {
+      "id": "SAFE_08_12",
+      "top": [
+        12.0,
+        292.0,
+        -70.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 8",
+      "rest": true
+    },
+    {
+      "id": "SAFE_09_01",
+      "top": [
+        8.7573,
+        292.64,
+        -68.2658
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_02",
+      "top": [
+        5.6631,
+        293.28,
+        -66.1881
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 7,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_03",
+      "top": [
+        2.5029,
+        293.92,
+        -64.2631
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_04",
+      "top": [
+        -0.9088,
+        294.56,
+        -62.9198
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_05",
+      "top": [
+        -4.5968,
+        295.2,
+        -62.2154
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_06",
+      "top": [
+        -8.4032,
+        296.8,
+        -61.7846
+      ],
+      "kind": "wafer",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_07",
+      "top": [
+        -12.0912,
+        297.44,
+        -61.0802
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 7,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_08",
+      "top": [
+        -15.5029,
+        298.08,
+        -59.7369
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_09",
+      "top": [
+        -18.6631,
+        298.72,
+        -57.8119
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_10",
+      "top": [
+        -21.7573,
+        299.36,
+        -55.7342
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": false
+    },
+    {
+      "id": "SAFE_09_11",
+      "top": [
+        -25.0,
+        300.0,
+        -54.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 9",
+      "rest": true
+    },
+    {
+      "id": "SAFE_10_01",
+      "top": [
+        -28.4504,
+        300.2727,
+        -54.708
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_02",
+      "top": [
+        -32.0076,
+        300.5455,
+        -55.0572
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 7,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_03",
+      "top": [
+        -35.5173,
+        300.8182,
+        -55.5659
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_04",
+      "top": [
+        -38.8464,
+        301.0909,
+        -56.6821
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_05",
+      "top": [
+        -41.9771,
+        301.3636,
+        -58.4654
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_06",
+      "top": [
+        -45.0229,
+        301.6364,
+        -60.5346
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_07",
+      "top": [
+        -48.1536,
+        301.9091,
+        -62.3179
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 7,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_08",
+      "top": [
+        -51.4827,
+        302.1818,
+        -63.4341
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_09",
+      "top": [
+        -54.9924,
+        302.4545,
+        -63.9428
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_10",
+      "top": [
+        -58.5496,
+        302.7273,
+        -64.292
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": false
+    },
+    {
+      "id": "SAFE_10_11",
+      "top": [
+        -62.0,
+        303.0,
+        -65.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 10",
+      "rest": true
+    },
+    {
+      "id": "SAFE_11_01",
+      "top": [
+        -65.6008,
+        303.2222,
+        -64.0097
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_02",
+      "top": [
+        -69.1437,
+        303.4444,
+        -62.6371
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 7,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_03",
+      "top": [
+        -72.7753,
+        303.6667,
+        -61.8503
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_04",
+      "top": [
+        -76.5658,
+        303.8889,
+        -62.1117
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_05",
+      "top": [
+        -80.4342,
+        304.1111,
+        -62.8883
+      ],
+      "kind": "macaron",
+      "width": 3.0,
+      "depth": 3.0,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_06",
+      "top": [
+        -84.2247,
+        304.3333,
+        -63.1497
+      ],
+      "kind": "macaron",
+      "width": 3.5,
+      "depth": 3.5,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_07",
+      "top": [
+        -87.8563,
+        304.5556,
+        -62.3629
+      ],
+      "kind": "macaron",
+      "width": 3.25,
+      "depth": 3.25,
+      "tilt": 7,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_08",
+      "top": [
+        -91.3992,
+        304.7778,
+        -60.9903
+      ],
+      "kind": "macaron",
+      "width": 3.7,
+      "depth": 3.7,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": false
+    },
+    {
+      "id": "SAFE_11_09",
+      "top": [
+        -95.0,
+        305.0,
+        -60.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Varied section 11",
+      "rest": true
+    },
+    {
+      "id": "MALLOW_0",
+      "top": [
+        112.8,
+        233.0,
+        -138.0
+      ],
+      "kind": "marshmallow",
+      "width": 1.2,
+      "depth": 1.2,
+      "tilt": 0,
+      "section": "Continuous steering bounce",
+      "rest": false
+    },
+    {
+      "id": "MALLOW_1",
+      "top": [
+        113.6,
+        232.85,
+        -139.8
+      ],
+      "kind": "marshmallow",
+      "width": 1.2,
+      "depth": 1.2,
+      "tilt": 0,
+      "section": "Continuous steering bounce",
+      "rest": false
+    },
+    {
+      "id": "MALLOW_2",
+      "top": [
+        114.7,
+        232.7,
+        -141.4
+      ],
+      "kind": "marshmallow",
+      "width": 1.2,
+      "depth": 1.2,
+      "tilt": 0,
+      "section": "Continuous steering bounce",
+      "rest": false
+    },
+    {
+      "id": "MALLOW_3",
+      "top": [
+        114.3,
+        232.55,
+        -143.25
+      ],
+      "kind": "marshmallow",
+      "width": 1.2,
+      "depth": 1.2,
+      "tilt": 0,
+      "section": "Continuous steering bounce",
+      "rest": false
+    },
+    {
+      "id": "MALLOW_REST",
+      "top": [
+        113.0,
+        232.4,
+        -146.0
+      ],
+      "kind": "island",
+      "width": 4.8,
+      "depth": 4.8,
+      "tilt": 0,
+      "section": "Bounce rest",
+      "rest": true
+    },
+    {
+      "id": "MALLOW_RETURN_0",
+      "top": [
+        109.0,
+        232.6,
+        -145.0
+      ],
+      "kind": "macaron",
+      "width": 3.2,
+      "depth": 3.2,
+      "tilt": 0,
+      "section": "Bounce return",
+      "rest": false
+    },
+    {
+      "id": "MALLOW_RETURN_1",
+      "top": [
+        108.5,
+        232.8,
+        -141.0
+      ],
+      "kind": "macaron",
+      "width": 3.2,
+      "depth": 3.2,
+      "tilt": 0,
+      "section": "Bounce return",
+      "rest": false
+    },
+    {
+      "id": "MALLOW_RETURN_2",
+      "top": [
+        111.0,
+        233.0,
+        -138.5
+      ],
+      "kind": "macaron",
+      "width": 3.2,
+      "depth": 3.2,
+      "tilt": 0,
+      "section": "Bounce return",
+      "rest": false
+    },
+    {
+      "id": "RISK_DASH_GATE",
+      "top": [
+        186.9,
+        250.1,
+        -120.0
+      ],
+      "kind": "macaron",
+      "width": 1.8,
+      "depth": 1.8,
+      "tilt": 0,
+      "section": "Dash-required gate",
+      "rest": false
+    },
+    {
+      "id": "RISK_GUMMY_0",
+      "top": [
+        189.8,
+        250.7,
+        -120
+      ],
+      "kind": "gummy",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk vertical shortcut",
+      "rest": false
+    },
+    {
+      "id": "RISK_CATCH_0",
+      "top": [
+        189.8,
+        255.7,
+        -115.7
+      ],
+      "kind": "macaron",
+      "width": 2.8,
+      "depth": 2.8,
+      "tilt": 0,
+      "section": "Risk catch",
+      "rest": false
+    },
+    {
+      "id": "RISK_GUMMY_1",
+      "top": [
+        187,
+        256.3,
+        -114.5
+      ],
+      "kind": "gummy",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk vertical shortcut",
+      "rest": false
+    },
+    {
+      "id": "RISK_CATCH_1",
+      "top": [
+        182.7,
+        261.3,
+        -114.5
+      ],
+      "kind": "macaron",
+      "width": 2.8,
+      "depth": 2.8,
+      "tilt": 0,
+      "section": "Risk catch",
+      "rest": false
+    },
+    {
+      "id": "RISK_GUMMY_2",
+      "top": [
+        180,
+        261.9,
+        -113.2
+      ],
+      "kind": "gummy",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk vertical shortcut",
+      "rest": false
+    },
+    {
+      "id": "RISK_CATCH_2",
+      "top": [
+        175.7,
+        266.9,
+        -113.2
+      ],
+      "kind": "macaron",
+      "width": 2.8,
+      "depth": 2.8,
+      "tilt": 0,
+      "section": "Risk catch",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_1",
+      "top": [
+        172.6741,
+        267.163,
+        -111.8222
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_2",
+      "top": [
+        169.6481,
+        267.4259,
+        -110.4444
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_3",
+      "top": [
+        166.6222,
+        267.6889,
+        -109.0667
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_4",
+      "top": [
+        163.5963,
+        267.9519,
+        -107.6889
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_5",
+      "top": [
+        160.5704,
+        268.2148,
+        -106.3111
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_6",
+      "top": [
+        157.5444,
+        268.4778,
+        -104.9333
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_7",
+      "top": [
+        154.5185,
+        268.7407,
+        -103.5556
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_8",
+      "top": [
+        151.4926,
+        269.0037,
+        -102.1778
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_9",
+      "top": [
+        148.4667,
+        269.2667,
+        -100.8
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_10",
+      "top": [
+        145.4407,
+        269.5296,
+        -99.4222
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_11",
+      "top": [
+        142.4148,
+        269.7926,
+        -98.0444
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_12",
+      "top": [
+        139.3889,
+        270.0556,
+        -96.6667
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_13",
+      "top": [
+        136.363,
+        270.3185,
+        -95.2889
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_14",
+      "top": [
+        133.337,
+        270.5815,
+        -93.9111
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_15",
+      "top": [
+        130.3111,
+        270.8444,
+        -92.5333
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_16",
+      "top": [
+        127.2852,
+        271.1074,
+        -91.1556
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_17",
+      "top": [
+        124.2593,
+        271.3704,
+        -89.7778
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_18",
+      "top": [
+        121.2333,
+        271.6333,
+        -88.4
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_19",
+      "top": [
+        118.2074,
+        271.8963,
+        -87.0222
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_20",
+      "top": [
+        115.1815,
+        272.1593,
+        -85.6444
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_21",
+      "top": [
+        112.1556,
+        272.4222,
+        -84.2667
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_22",
+      "top": [
+        109.1296,
+        272.6852,
+        -82.8889
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_23",
+      "top": [
+        106.1037,
+        272.9481,
+        -81.5111
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_24",
+      "top": [
+        103.0778,
+        273.2111,
+        -80.1333
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_25",
+      "top": [
+        100.0519,
+        273.4741,
+        -78.7556
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    },
+    {
+      "id": "RISK_FINISH_26",
+      "top": [
+        97.0259,
+        273.737,
+        -77.3778
+      ],
+      "kind": "macaron",
+      "width": 2.7,
+      "depth": 2.7,
+      "tilt": 0,
+      "section": "Risk merge approach",
+      "rest": false
+    }
+  ],
+  "paths": [
+    {
+      "id": "MALLOW_LOOP",
+      "category": "optional_safe",
+      "ids": [
+        "SAFE_01_06",
+        "MALLOW_0",
+        "MALLOW_1",
+        "MALLOW_2",
+        "MALLOW_3",
+        "MALLOW_REST",
+        "MALLOW_RETURN_0",
+        "MALLOW_RETURN_1",
+        "MALLOW_RETURN_2",
+        "SAFE_01_06"
+      ]
+    },
+    {
+      "id": "SAFE",
+      "category": "safe",
+      "ids": [
+        "ENTRY_S3",
+        "SAFE_00_01",
+        "SAFE_00_02",
+        "SAFE_00_03",
+        "SAFE_00_04",
+        "SAFE_00_05",
+        "SAFE_00_06",
+        "SAFE_01_01",
+        "SAFE_01_02",
+        "SAFE_01_03",
+        "SAFE_01_04",
+        "SAFE_01_05",
+        "SAFE_01_06",
+        "GUMMY_2",
+        "GUMMY_2_CATCH",
+        "SAFE_02_01",
+        "SAFE_02_02",
+        "SAFE_02_03",
+        "SAFE_02_04",
+        "SAFE_02_05",
+        "SAFE_02_06",
+        "SAFE_02_07",
+        "SAFE_03_01",
+        "SAFE_03_02",
+        "SAFE_03_03",
+        "SAFE_03_04",
+        "SAFE_03_05",
+        "SAFE_03_06",
+        "SAFE_03_07",
+        "SAFE_03_08",
+        "SAFE_03_09",
+        "SAFE_03_10",
+        "SAFE_03_11",
+        "SAFE_03_12",
+        "SAFE_03_13",
+        "GUMMY_4",
+        "GUMMY_4_CATCH",
+        "SAFE_04_01",
+        "SAFE_04_02",
+        "SAFE_04_03",
+        "SAFE_04_04",
+        "SAFE_04_05",
+        "SAFE_04_06",
+        "SAFE_04_07",
+        "SAFE_04_08",
+        "SAFE_04_09",
+        "SAFE_04_10",
+        "SAFE_04_11",
+        "SAFE_04_12",
+        "SAFE_04_13",
+        "SAFE_05_01",
+        "SAFE_05_02",
+        "SAFE_05_03",
+        "SAFE_05_04",
+        "SAFE_05_05",
+        "SAFE_05_06",
+        "SAFE_05_07",
+        "SAFE_05_08",
+        "SAFE_05_09",
+        "SAFE_05_10",
+        "GUMMY_6",
+        "GUMMY_6_CATCH",
+        "SAFE_06_01",
+        "SAFE_06_02",
+        "SAFE_06_03",
+        "SAFE_06_04",
+        "SAFE_06_05",
+        "SAFE_06_06",
+        "SAFE_06_07",
+        "SAFE_06_08",
+        "SAFE_06_09",
+        "SAFE_06_10",
+        "SAFE_06_11",
+        "SAFE_06_12",
+        "SAFE_06_13",
+        "SAFE_06_14",
+        "SAFE_06_15",
+        "SAFE_07_01",
+        "SAFE_07_02",
+        "SAFE_07_03",
+        "SAFE_07_04",
+        "SAFE_07_05",
+        "SAFE_07_06",
+        "SAFE_07_07",
+        "SAFE_07_08",
+        "SAFE_07_09",
+        "SAFE_07_10",
+        "SAFE_07_11",
+        "SAFE_07_12",
+        "SAFE_08_01",
+        "SAFE_08_02",
+        "SAFE_08_03",
+        "SAFE_08_04",
+        "SAFE_08_05",
+        "SAFE_08_06",
+        "SAFE_08_07",
+        "SAFE_08_08",
+        "SAFE_08_09",
+        "SAFE_08_10",
+        "SAFE_08_11",
+        "SAFE_08_12",
+        "SAFE_09_01",
+        "SAFE_09_02",
+        "SAFE_09_03",
+        "SAFE_09_04",
+        "SAFE_09_05",
+        "SAFE_09_06",
+        "SAFE_09_07",
+        "SAFE_09_08",
+        "SAFE_09_09",
+        "SAFE_09_10",
+        "SAFE_09_11",
+        "SAFE_10_01",
+        "SAFE_10_02",
+        "SAFE_10_03",
+        "SAFE_10_04",
+        "SAFE_10_05",
+        "SAFE_10_06",
+        "SAFE_10_07",
+        "SAFE_10_08",
+        "SAFE_10_09",
+        "SAFE_10_10",
+        "SAFE_10_11",
+        "SAFE_11_01",
+        "SAFE_11_02",
+        "SAFE_11_03",
+        "SAFE_11_04",
+        "SAFE_11_05",
+        "SAFE_11_06",
+        "SAFE_11_07",
+        "SAFE_11_08",
+        "SAFE_11_09"
+      ]
+    },
+    {
+      "id": "RISK_BRANCH",
+      "category": "risk",
+      "ids": [
+        "SAFE_03_13",
+        "RISK_DASH_GATE",
+        "RISK_GUMMY_0",
+        "RISK_CATCH_0",
+        "RISK_GUMMY_1",
+        "RISK_CATCH_1",
+        "RISK_GUMMY_2",
+        "RISK_CATCH_2",
+        "RISK_FINISH_1",
+        "RISK_FINISH_2",
+        "RISK_FINISH_3",
+        "RISK_FINISH_4",
+        "RISK_FINISH_5",
+        "RISK_FINISH_6",
+        "RISK_FINISH_7",
+        "RISK_FINISH_8",
+        "RISK_FINISH_9",
+        "RISK_FINISH_10",
+        "RISK_FINISH_11",
+        "RISK_FINISH_12",
+        "RISK_FINISH_13",
+        "RISK_FINISH_14",
+        "RISK_FINISH_15",
+        "RISK_FINISH_16",
+        "RISK_FINISH_17",
+        "RISK_FINISH_18",
+        "RISK_FINISH_19",
+        "RISK_FINISH_20",
+        "RISK_FINISH_21",
+        "RISK_FINISH_22",
+        "RISK_FINISH_23",
+        "RISK_FINISH_24",
+        "RISK_FINISH_25",
+        "RISK_FINISH_26",
+        "SAFE_06_15"
+      ]
+    },
+    {
+      "id": "RISK_FULL",
+      "category": "risk",
+      "ids": [
+        "ENTRY_S3",
+        "SAFE_00_01",
+        "SAFE_00_02",
+        "SAFE_00_03",
+        "SAFE_00_04",
+        "SAFE_00_05",
+        "SAFE_00_06",
+        "SAFE_01_01",
+        "SAFE_01_02",
+        "SAFE_01_03",
+        "SAFE_01_04",
+        "SAFE_01_05",
+        "SAFE_01_06",
+        "GUMMY_2",
+        "GUMMY_2_CATCH",
+        "SAFE_02_01",
+        "SAFE_02_02",
+        "SAFE_02_03",
+        "SAFE_02_04",
+        "SAFE_02_05",
+        "SAFE_02_06",
+        "SAFE_02_07",
+        "SAFE_03_01",
+        "SAFE_03_02",
+        "SAFE_03_03",
+        "SAFE_03_04",
+        "SAFE_03_05",
+        "SAFE_03_06",
+        "SAFE_03_07",
+        "SAFE_03_08",
+        "SAFE_03_09",
+        "SAFE_03_10",
+        "SAFE_03_11",
+        "SAFE_03_12",
+        "SAFE_03_13",
+        "RISK_DASH_GATE",
+        "RISK_GUMMY_0",
+        "RISK_CATCH_0",
+        "RISK_GUMMY_1",
+        "RISK_CATCH_1",
+        "RISK_GUMMY_2",
+        "RISK_CATCH_2",
+        "RISK_FINISH_1",
+        "RISK_FINISH_2",
+        "RISK_FINISH_3",
+        "RISK_FINISH_4",
+        "RISK_FINISH_5",
+        "RISK_FINISH_6",
+        "RISK_FINISH_7",
+        "RISK_FINISH_8",
+        "RISK_FINISH_9",
+        "RISK_FINISH_10",
+        "RISK_FINISH_11",
+        "RISK_FINISH_12",
+        "RISK_FINISH_13",
+        "RISK_FINISH_14",
+        "RISK_FINISH_15",
+        "RISK_FINISH_16",
+        "RISK_FINISH_17",
+        "RISK_FINISH_18",
+        "RISK_FINISH_19",
+        "RISK_FINISH_20",
+        "RISK_FINISH_21",
+        "RISK_FINISH_22",
+        "RISK_FINISH_23",
+        "RISK_FINISH_24",
+        "RISK_FINISH_25",
+        "RISK_FINISH_26",
+        "SAFE_06_15",
+        "SAFE_07_01",
+        "SAFE_07_02",
+        "SAFE_07_03",
+        "SAFE_07_04",
+        "SAFE_07_05",
+        "SAFE_07_06",
+        "SAFE_07_07",
+        "SAFE_07_08",
+        "SAFE_07_09",
+        "SAFE_07_10",
+        "SAFE_07_11",
+        "SAFE_07_12",
+        "SAFE_08_01",
+        "SAFE_08_02",
+        "SAFE_08_03",
+        "SAFE_08_04",
+        "SAFE_08_05",
+        "SAFE_08_06",
+        "SAFE_08_07",
+        "SAFE_08_08",
+        "SAFE_08_09",
+        "SAFE_08_10",
+        "SAFE_08_11",
+        "SAFE_08_12",
+        "SAFE_09_01",
+        "SAFE_09_02",
+        "SAFE_09_03",
+        "SAFE_09_04",
+        "SAFE_09_05",
+        "SAFE_09_06",
+        "SAFE_09_07",
+        "SAFE_09_08",
+        "SAFE_09_09",
+        "SAFE_09_10",
+        "SAFE_09_11",
+        "SAFE_10_01",
+        "SAFE_10_02",
+        "SAFE_10_03",
+        "SAFE_10_04",
+        "SAFE_10_05",
+        "SAFE_10_06",
+        "SAFE_10_07",
+        "SAFE_10_08",
+        "SAFE_10_09",
+        "SAFE_10_10",
+        "SAFE_10_11",
+        "SAFE_11_01",
+        "SAFE_11_02",
+        "SAFE_11_03",
+        "SAFE_11_04",
+        "SAFE_11_05",
+        "SAFE_11_06",
+        "SAFE_11_07",
+        "SAFE_11_08",
+        "SAFE_11_09"
+      ]
+    }
+  ],
+  "risk_start": "SAFE_03_13",
+  "risk_end": "SAFE_06_15",
+  "static_only": true
+}

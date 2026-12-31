@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df3e17639a1e72b4f9a7ef7705e8bbf5, type: 3}
+  m_Name: CandyCliff_200m
+  m_EditorClassIdentifier: Assembly-CSharp::GirlsFall.CandyCliff.CandyCliffStageDefinition
+  height: 200
+  width: 100
+  depth: 80
+  seed: 2710
+  decorationDensity: 1
+  branchOffset: 4
+  areas:
+  - areaName: "\u5C0E\u5165"
+    rise: 0.72
+    platformWidth: 2.8
+    edgeGap: 0.5
+  - areaName: "\u57FA\u672C\u30A2\u30AF\u30B7\u30E7\u30F3"
+    rise: 0.78
+    platformWidth: 2.5
+    edgeGap: 0.58
+  - areaName: "\u4E2D\u96E3\u5EA6"
+    rise: 0.83
+    platformWidth: 2.2
+    edgeGap: 0.66
+  - areaName: "\u9AD8\u96E3\u5EA6"
+    rise: 0.88
+    platformWidth: 1.8
+    edgeGap: 0.78
+  - areaName: "\u9802\u4E0A"
+    rise: 0.8
+    platformWidth: 2.1
+    edgeGap: 0.68

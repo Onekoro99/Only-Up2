@@ -7,6 +7,7 @@ namespace GirlsFall
     public static class GameSession
     {
         public const string GameplayScene = "CandyTown_EnclosedWorld";
+        public const string CandyCliffScene = "CandyCliff_200m";
         public const string LegacyGameplayScene = "GirlsFallGameplay";
         public const string TitleScene = "TitleScene";
         public static PlayerSaveState PendingState { get; private set; }

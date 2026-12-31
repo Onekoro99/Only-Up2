@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ea32e52a1a15ea4192785cd11f21da1, type: 3}
+  m_Name: StageWarpData
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::GirlsFall.StageWarp.Editor.StageWarpData
+  points:
+  - id: START
+    label: "\u30B9\u30BF\u30FC\u30C8\u5730\u70B9\uFF080m\uFF09"
+    stageObject: StartPoint
+    registered: 1
+    footPosition: {x: -320, y: 0, z: -300}
+    yaw: 0
+  - id: S1
+    label: "S1 \u304A\u83D3\u5B50\u306E\u8857"
+    stageObject: Stage_1
+    registered: 1
+    footPosition: {x: -252.73, y: 15, z: -322.42}
+    yaw: 35
+  - id: S2
+    label: "S2 \u30AF\u30C3\u30AD\u30FC\u306E\u5927\u6E13\u8C37"
+    stageObject: Stage_2
+    registered: 1
+    footPosition: {x: -270, y: 60, z: -110}
+    yaw: 36
+  - id: S3
+    label: "S3 \u30AD\u30E3\u30F3\u30C7\u30A3\u7ACB\u4F53\u8FF7\u5BAE"
+    stageObject: Stage_3
+    registered: 1
+    footPosition: {x: -80, y: 135, z: -30}
+    yaw: 31
+  - id: S4
+    label: "S4 \u30DE\u30AB\u30ED\u30F3\u6D6E\u904A\u7FA4\u5CF6"
+    stageObject: Stage_4
+    registered: 1
+    footPosition: {x: 80, y: 225, z: -160}
+    yaw: 63
+  - id: S5
+    label: "S5 \u5929\u7A7A\u306E\u30B1\u30FC\u30AD\u5C71\u8108"
+    stageObject: Stage_5
+    registered: 1
+    footPosition: {x: 90, y: 305, z: -15}
+    yaw: 85
+  - id: S6
+    label: "S6 \u5929\u7A7A\u306E\u304A\u83D3\u5B50\u57CE"
+    stageObject: Stage_6
+    registered: 1
+    footPosition: {x: -20, y: 400, z: 230}
+    yaw: 318

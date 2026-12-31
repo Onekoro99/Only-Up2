@@ -1,4 +1,4 @@
-using OnlyUpPrototype;
+﻿using OnlyUpPrototype;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -24,11 +24,13 @@ namespace GirlsFall
         private PrototypeGoal goal;
         private PrototypePlayerMotor motor;
         private FallTracker falls;
+        private LedgeClimbController ledge;
         private StageRespawn respawn;
         private double playSeconds;
-        private long pv;
+        private LikesSystem likes;
+        private CandyExchangeController exchange;
         private float elapsed;
-        private bool initialized, quitting;
+        private bool initialized, quitting, restoring;
         public bool OpeningDialogueCompleted { get; private set; }
         public bool DialoguePaused { get; set; }
         public bool CanSave { get; private set; }
@@ -38,7 +40,10 @@ namespace GirlsFall
 
         private void Awake()
         {
+            likes = GetComponent<LikesSystem>(); if (!likes) likes = gameObject.AddComponent<LikesSystem>();
+            exchange = GetComponent<CandyExchangeController>(); if (!exchange) exchange = gameObject.AddComponent<CandyExchangeController>();
             motor = GetComponent<PrototypePlayerMotor>(); falls = GetComponent<FallTracker>();
+            ledge = GetComponent<LedgeClimbController>();
             respawn = GetComponent<StageRespawn>();
         }
         private void Start()
@@ -54,6 +59,7 @@ namespace GirlsFall
             }
             if (state != null) Restore(state);
             CanSave = initialized = true;
+            if (ledge) ledge.StateChanged += OnTraversalChanged;
             falls.FallStarted += OnFallStarted;
             falls.FallCompleted += OnLanded;
             if (respawn) respawn.Respawned += OnRespawned;
@@ -74,28 +80,60 @@ namespace GirlsFall
         }
         public PlayerSaveState Capture()
         {
-            return new PlayerSaveState
+            var flight = GirlsFall.Cannon.CannonFlight.For(motor);
+            var state = new PlayerSaveState
             {
-                sceneName = gameObject.scene.name, stage = stage, pv = pv, playSeconds = playSeconds,
+                sceneName = gameObject.scene.name, stage = stage, pv = likes.Balance, pendingLikes = likes.PendingReward, playSeconds = playSeconds,
+                exchangeItems = exchange ? exchange.Capture() : null,
                 position = transform.position, rotation = transform.rotation,
                 horizontalVelocity = motor.HorizontalVelocity, verticalVelocity = motor.VerticalSpeed,
+                jumpIntent = motor.JumpHasIntent && !motor.IsLedgeClimbing, jumpTakeoffHeight = motor.JumpStartHeight, jumpIntentElapsed = motor.JumpElapsed,
                 grounded = motor.IsGrounded,
                 airborne = !motor.IsGrounded || falls.Airborne,
-                falling = falls.IsFalling || (!motor.IsGrounded && motor.VerticalSpeed < 0f),
+                falling = !motor.IsLedgeClimbing && (falls.IsFalling || (!motor.IsGrounded && motor.VerticalSpeed < 0f)),
                 departureHeight = falls.DepartureHeight, peakHeight = falls.PeakHeight,
-                stageCompleted = StageCompleted, openingDialogueCompleted = OpeningDialogueCompleted
+                stageCompleted = StageCompleted, openingDialogueCompleted = OpeningDialogueCompleted,
+                ledgeTraversal = ledge ? ledge.Capture() : null,
+                cannonFlight = flight.Capture(),
+                rotatingFloor = GirlsFall.RotatingCakes.RotatingCakeField.Capture(motor),
+                mapLayout = GirlsFall.MapLayout.MapLayoutMigration.VersionFor(gameObject)
             };
+            // 大砲に乗っているだけなら、乗る前に立っていた場所を保存する。
+            if (flight.TryGetSavePose(out Vector3 boardPosition, out Quaternion boardRotation))
+            {
+                state.position = boardPosition; state.rotation = boardRotation; state.horizontalVelocity = Vector3.zero; state.verticalVelocity = 0f;
+                state.grounded = true; state.airborne = state.falling = state.jumpIntent = false; state.departureHeight = state.peakHeight = boardPosition.y;
+            }
+            else if (flight.IsFlying) state.falling = false;
+            return state;
         }
         public void Restore(PlayerSaveState state)
         {
+            restoring = true;
+            likes.RestoreBalance(0);
+            try {
             OpeningDialogueCompleted = state.openingDialogueCompleted;
             LoadedState = JsonUtility.FromJson<PlayerSaveState>(JsonUtility.ToJson(state));
+            // 配置変更前のセーブだけ、同じ足場の新しい位置へ読み替える。配置を変えていないシーンでは何もしない。
+            GirlsFall.MapLayout.MapLayoutMigration.Upgrade(state, gameObject);
+            if (exchange) exchange.Restore(state.exchangeItems);
+            // 回転床の向きを先に戻し、床の上の同じ場所から再開する。回転床が無いシーンでは何もしない。
+            state.position = GirlsFall.RotatingCakes.RotatingCakeField.Restore(state.rotatingFloor, state.position);
             motor.RestoreRuntimeState(state.position, state.rotation, state.horizontalVelocity, state.verticalVelocity, state.grounded && !state.falling);
+            motor.RestoreJumpIntent(state.jumpIntent, state.jumpTakeoffHeight, state.jumpIntentElapsed);
             falls.RestoreRuntimeState(state.airborne || state.falling, state.falling, state.departureHeight, state.peakHeight);
-            stage = state.stage; pv = state.pv; playSeconds = state.playSeconds; StageCompleted = state.stageCompleted;
+            if (state.ledgeTraversal != null && state.ledgeTraversal.active) {
+                if (ledge && ledge.enabled) ledge.Restore(state.ledgeTraversal);
+                else if (exchange) exchange.Restore(state.exchangeItems);
+            motor.RestoreRuntimeState(state.position,state.rotation,state.horizontalVelocity,Mathf.Min(-.5f,state.verticalVelocity),false);
+            }
+            GirlsFall.Cannon.CannonFlight.For(motor).Resume(state.cannonFlight);
+            likes.RestoreBalance(state.pv, state.pendingLikes);
+            stage = state.stage; playSeconds = state.playSeconds; StageCompleted = state.stageCompleted;
             if (goal) goal.RestoreReached(state.stageCompleted);
             var camera = UnityEngine.Object.FindFirstObjectByType<ThirdPersonOrbitCamera>();
             if (camera) camera.SnapToTarget();
+            } finally { restoring = false; }
         }
         public bool TryCompleteOpeningDialogue()
         {
@@ -113,8 +151,9 @@ namespace GirlsFall
             Error = SaveDataManager.Instance.LastError;
             return saved;
         }
+        private void OnTraversalChanged() { if (!restoring && !quitting && !GameSession.IsTransitioning) SaveNow(); }
         private void OnFallStarted(float height) { SaveNow(); }
-        private void OnLanded(FallReport report) { SaveNow(); }
+        private void OnLanded(FallReport report) { likes.AcceptLanding(report); SaveNow(); }
         private void OnRespawned() { SaveNow(); }
         private void OnGoal() { StageCompleted = true; SaveNow(); }
         private void OnApplicationPause(bool paused) { if (paused && !GameSession.IsTransitioning) SaveNow(); }
@@ -123,6 +162,7 @@ namespace GirlsFall
         private void OnDestroy()
         {
             if (!quitting && initialized && CanSave && !GameSession.IsTransitioning) SaveNow();
+            if (ledge) ledge.StateChanged -= OnTraversalChanged;
             if (falls) { falls.FallStarted -= OnFallStarted; falls.FallCompleted -= OnLanded; }
             if (respawn) respawn.Respawned -= OnRespawned;
             if (goal) goal.Reached -= OnGoal;

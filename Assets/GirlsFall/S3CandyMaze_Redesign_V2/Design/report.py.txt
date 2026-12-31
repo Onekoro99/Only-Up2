@@ -1,0 +1,205 @@
+import json, pathlib, math, csv, collections, html, datetime, hashlib, shutil, zipfile, struct
+O=pathlib.Path('outputs/s3-maze-v2'); W=pathlib.Path('work/s3-maze-v2')
+def read(n):return json.loads((O/n).read_text(encoding='utf8'))
+def dump(n,v):(O/n).write_text(json.dumps(v,ensure_ascii=False,indent=2),encoding='utf8')
+def write(n,s):(O/n).write_text(s,encoding='utf8')
+p=read('Plan.json'); old=json.loads(pathlib.Path('outputs/s3-candy-maze/Plan.json').read_text(encoding='utf8'))
+raw=sum([read(f'Checks_{i}.json') for i in range(0,801,100)],[])
+canonical=[r for r in raw if r['dash'] or r['kind']!='dash']; result={r['id']:r for r in canonical}
+assert len(result)==len(p['edges'])==791 and all(r['passed'] for r in result.values())
+no_dash=[r for r in raw if r['kind']=='dash' and not r['dash']]
+rev=read('Reverse_0.json'); repeated=sum([read(f'Repeated_{i}.json') for i in range(3)],[]); bounce=read('BouncePlayback.json'); continuous=read('Continuous.json')
+assert all(r['passed'] for r in rev+repeated+bounce) and continuous['completed']==continuous['expected']==278
+assert all(r['rewardDelta']==0 for r in bounce)
+audit=read('FinalAudit.json'); compare=read('ComparisonAudit.json'); build=read('BuildAudit.json')
+assert audit['outsideS3Hash']==build['outsideBefore']==build['outsideAfter'] and not audit['temporaryObjects'] and not audit['legacyRoots']
+nodes={n['id']:n for n in p['nodes']}; paths={r['id']:r for r in p['paths']}
+adj=collections.defaultdict(set); incoming=collections.defaultdict(set); outgoing=collections.defaultdict(set)
+for r in p['paths']:
+ adj[r['a']].add(r['b']);adj[r['b']].add(r['a']);outgoing[r['a']].add(r['b']);incoming[r['b']].add(r['a'])
+branches=[k for k,v in adj.items() if len(v)>=3]; merges=[k for k,v in incoming.items() if len(v)>=2]
+dist=[0]
+for a,b in zip(p['main'],p['main'][1:]):dist.append(dist[-1]+math.dist(a,b))
+# Exact XZ intersection of walkable run centrelines, not AABB overlap and not imaginary jump spans.
+segments=[]
+for e in p['edges']:
+ for a,b in zip(e['run'],e['run'][1:]):
+  if math.hypot(b[0]-a[0],b[2]-a[2])>.0001:segments.append((e['path'],e['id'],a,b))
+crossings={}
+for i,(pa,ea,a,b) in enumerate(segments):
+ for pb,eb,c,d in segments[i+1:]:
+  if pa==pb:continue
+  if max(a[0],b[0])<min(c[0],d[0]) or max(c[0],d[0])<min(a[0],b[0]) or max(a[2],b[2])<min(c[2],d[2]) or max(c[2],d[2])<min(a[2],b[2]):continue
+  rx,rz=b[0]-a[0],b[2]-a[2];sx,sz=d[0]-c[0],d[2]-c[2];den=rx*sz-rz*sx
+  if abs(den)<1e-8:continue
+  qx,qz=c[0]-a[0],c[2]-a[2];t=(qx*sz-qz*sx)/den;u=(qx*rz-qz*rx)/den
+  if not (0<=t<=1 and 0<=u<=1):continue
+  ya=a[1]+(b[1]-a[1])*t;yb=c[1]+(d[1]-c[1])*u;dy=abs(ya-yb)
+  if dy<2.5:continue
+  x=a[0]+rx*t;z=a[2]+rz*t;key=(tuple(sorted([pa,pb])),round(x,1),round(z,1))
+  crossings[key]=dict(pathA=pa,pathB=pb,edgeA=ea,edgeB=eb,x=x,z=z,yA=ya,yB=yb,heightGap=dy,transfer=False)
+cross=list(crossings.values());dump('SpatialCrossings.json',cross)
+photos=[json.loads(f.read_text(encoding='utf8')) for f in sorted((O/'PlayerViews').glob('Player_*.png.json'))]
+assert len(photos)==19 and all(x['grounded'] for x in photos)
+metric=dict(nodes=len(nodes),path_groups=len(paths),walk_jump_mantle_transitions=len(result),bounce_transfers=2,dead_ends=18,normal_descent_sections=6,undirected_junctions_degree_3_or_more=len(branches),authored_forward_merge_nodes=len(merges),degree_distribution=dict(collections.Counter(map(len,adj.values()))),shortcut_risk=3,shortcut_hidden=1,normal_centerline_3d_m=dist[-1],projected_over_under_run_crossings=len(cross),crossing_definition='Different path groups; exact XZ run-centreline intersection; Y difference >=2.5m; same path-pair/0.1m cell deduplicated; NOT route transfers',shared_junction_transfer_locations=len(branches),route_transfer_validation='Each authored forward approach verified; reverse returns for 174 dead-end/branch approaches only. All incoming/outgoing combinations not exhaustively tested.',same_xz_five_height_junctions=[nodes[f'{i}F'] for i in range(5)],dash_designations=len(no_dash),dash_without_failed=sum(not r['passed'] for r in no_dash),mantle_designations=sum(e['kind']=='mantle' for e in p['edges']),actual_climb_trials=sum(r['climbed'] for r in canonical),full_known_input_sim_seconds=continuous['seconds'],initial_human_exploration='UNVERIFIED',scene=audit['scene'],date=datetime.datetime.now().astimezone().isoformat())
+dump('Metrics.json',metric)
+dump('ValidationSummary.json',dict(forward=dict(passed=len(result),total=len(result),dt=.02,method='actual CharacterController / PrototypePlayerMotor.Simulate; each individual transition initially staged'),continuous=dict(total=continuous['expected'],completed=continuous['completed'],passed=sum(r['passed'] for r in continuous['steps']),seconds=continuous['seconds'],method='one initial staging teleport, no intermediate teleport, known-route input driver; simulated time, not human exploration time'),reverse=dict(passed=sum(r['passed'] for r in rev),total=len(rev)),repeated=dict(passed=sum(r['passed'] for r in repeated),total=len(repeated),runs=3,paths=['P102','P103','P105','P106','P111']),dash=dict(with_shift_passed=len(no_dash),without_shift_failed=sum(not r['passed'] for r in no_dash),total=len(no_dash),limitation='same automatic takeoff/steering; not a mathematical proof against all possible controls or bypasses'),bounce=bounce,camera_photos=dict(total=len(photos),selected_views_obstructed=sum(x['obstructed'] for x in photos),player_hidden=sum(x['playerHidden'] for x in photos),method='18 staged junctions; existing ThirdPersonOrbitCamera, six ordinary orbit directions sampled; choose open direction, default 3m distance. Not all camera states.'),outsideS3Unchanged=True,not_verified=['blind human exploration / correct-route obviousness','human repeat success rate and discovery time','all unintended shortcuts and all cross-route jump combinations','all third-person camera directions and continuous camera during every route','full S1-S6 regression, shop/save UI interactive regression','build FPS, GPU frame time, memory performance']))
+
+C=dict(normal='#277bc1',network='#219567',risk='#d34352',shortcut='#c49b17',dead='#b04d8e',descent='#08a4b8',gummy='#8c67c8',mallow='#8c67c8')
+def svg(w,h,title,sub):return [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><title>{html.escape(title)}</title><rect width="100%" height="100%" fill="#fcf9fd"/><style>text{{font-family:Meiryo,"Yu Gothic",sans-serif;font-size:18px;fill:#374156}} .title{{font-size:30px;font-weight:bold}} .small{{font-size:14px}}</style>',f'<text x="40" y="48" class="title">{html.escape(title)}</text>',f'<text x="40" y="83">{html.escape(sub)}</text>']
+def txt(a,x,y,t,cls=''):a.append(f'<text x="{x}" y="{y}"'+(f' class="{cls}"' if cls else '')+'>'+html.escape(str(t))+'</text>')
+def line(a,pts,color,width=3,dash=False):a.append(f'<polyline fill="none" stroke="{color}" stroke-width="{width}"'+(' stroke-dasharray="8 5"' if dash else '')+' points="'+' '.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'"/>')
+def finish(name,a):write(name,'\n'.join(a+['</svg>']))
+# Altitude graph: centreline distance, same method as predecessor (not ballistic or walking distance).
+a=svg(2000,800,'S3 V2 | 正規経路の高度推移','設計中心線に沿った3D累積距離。実際のジャンプ放物線・探索の寄り道・曲線走行距離ではありません。')
+xy=lambda x,y:(105+x/dist[-1]*1770,680-(y-130)/100*540)
+for y in range(135,226,5):line(a,[(105,xy(0,y)[1]),(1875,xy(0,y)[1])],'#e3dce8',1);txt(a,32,xy(0,y)[1]+6,f'{y}m')
+for x in range(0,int(dist[-1])+1,100):line(a,[(xy(x,130)[0],140),(xy(x,130)[0],680)],'#eee8f0',1);txt(a,xy(x,130)[0]-12,720,f'{x}')
+line(a,[xy(s,q[1]) for s,q in zip(dist,p['main'])],C['normal'],4)
+for i,(q,r) in enumerate(zip(p['main'],p['main'][1:])):
+ if r[1]<q[1]:line(a,[xy(dist[i],q[1]),xy(dist[i+1],r[1])],C['descent'],6)
+txt(a,110,770,f'水色：6か所の下降区間（各7m下降）。全長 {dist[-1]:.1f}m。下へ降りることを含む設計解です。')
+finish('Elevation.svg',a)
+with (O/'Elevation.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['index','cumulative_centerline_3d_m','x','world_y','z']);w.writerows((i,dist[i],*q) for i,q in enumerate(p['main']))
+# Full connection graph. Panel arrangement is logical (not world coordinates / actual floors).
+a=svg(2500,3050,'S3 V2 | 攻略ネットワーク接続図','パネルは資料上の整理単位です。実際のマップは重なっています。矢印は設計順、往復可能枝は細い破線でも併記。')
+a.append('<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>')
+places={}; localpos={'A':(130,250),'B':(320,140),'E':(790,250),'H':(160,500),'F':(520,300),'C':(790,510),'D':(75,85),'DJ':(550,100),'X':(940,70),'Y':(130,620),'Z':(790,70),'P':(80,660)}
+for i in range(6):
+ ox=55+(i%2)*1230;oy=230+(i//2)*880
+ a.append(f'<rect x="{ox}" y="{oy}" width="1160" height="805" rx="18" fill="white" stroke="#d9cedf" stroke-width="2"/>');txt(a,ox+20,oy+35,f'領域 {i} | 基準高度 {137+i*15}m（物理的な階分けではない）')
+ for suffix,(x,y) in localpos.items():
+  k=f'{i}{suffix}'
+  if k in nodes:places[k]=(ox+x,oy+75+y)
+places.update(ENTRY=(70,145),I1=(340,145),I2=(600,145),I3=(900,145),GUMMY_BASE=(850,1900),GUMMY_LAND=(1070,1900),MALLOW_BASE=(700,2870),MALLOW_LAND=(980,2870),FINAL_TURN=(1570,2890),EXIT=(2050,2890))
+for r in p['paths']:
+ x,y=places[r['a']];u,v=places[r['b']];col=C['normal'] if r['id'] in p['normalPathIds'] and r['category']=='network' else C[r['category']];curve=(int(r['id'][1:])%5-2)*17
+ a.append(f'<path d="M{x} {y} Q{(x+u)/2+curve} {(y+v)/2-curve} {u} {v}" fill="none" stroke="{col}" stroke-width="{3 if r["id"] in p["normalPathIds"] else 2}" marker-end="url(#arrow)"/>')
+ if r['bidirectional']:a.append(f'<path d="M{u} {v} Q{(x+u)/2+curve+8} {(y+v)/2-curve+8} {x} {y}" fill="none" stroke="{col}" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrow)"/>')
+ midx,midy=(x+u)/2+curve*.5,(y+v)/2-curve*.5
+ txt(a,midx,midy,r['id']+(' ↓7m' if r['category']=='descent' else ''),'small')
+for k,(x,y) in places.items():
+ n=nodes[k];degree=len(adj[k]);a.append(f'<rect x="{x-42}" y="{y-16}" width="104" height="46" rx="8" fill="{("#ffe6f1" if n["kind"]=="dead_end" else "#edf8f2" if degree>=3 else "#f2eef9")}" stroke="#685777"/>');txt(a,x-35,y+2,k,'small');txt(a,x-35,y+21,f'{n["p"][1]:g}m / {degree}方向','small')
+txt(a,50,120,'青：正規解　緑：他の共用/SAFE探索接続　赤：RISK　黄：隠し短縮　桃：行き止まり　水色：下降　紫：既存バウンド')
+txt(a,45,3000,'各P番号のダッシュ・よじ登り・距離は Paths.csv / DifficultJumps.csv。ゲーム内にこの色・矢印・地点名は表示しません。')
+finish('Connections.svg',a)
+# Machine readable graph and per-transition measures (do not infer other jump connections).
+dump('Nodes.json',p['nodes']);dump('Paths.json',p['paths']);dump('Edges.json',p['edges'])
+def csvfile(name,rows):
+ with (O/name).open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+csvfile('Paths.csv',[dict(id=r['id'],source=r['a'],destination=r['b'],category=r['category'],bidirectional_design=r['bidirectional'],normal_solution=r['id'] in p['normalPathIds'],transitions=len(r['edges']),dash_steps=sum(e['kind']=='dash' for e in p['edges'] if e['path']==r['id']),mantle_steps=sum(e['kind']=='mantle' for e in p['edges'] if e['path']==r['id']),centerline_m=round(sum(math.dist(q,t) for q,t in zip(r['points'],r['points'][1:])),3)) for r in p['paths']])
+fall={x['id']:x for x in read('FallExposure.json')}
+hard=[]
+for e in p['edges']:
+ if e['kind'] not in ('dash','mantle'):continue
+ run=e['run'];landing=e['b'];takeoff=run[-1];r=result[e['id']]
+ hard.append(dict(id=e['id'],path=e['path'],kind=e['kind'],takeoff_x=takeoff[0],takeoff_y=takeoff[1],takeoff_z=takeoff[2],landing_x=landing[0],landing_y=landing[1],landing_z=landing[2],takeoff_to_landing_center_horizontal_m=math.hypot(takeoff[0]-landing[0],takeoff[2]-landing[2]),clear_gap_design_m=e['gap'],height_delta_m=landing[1]-takeoff[1],landing_top_width_m=e['landingWidth']*.76,run_top_width_m=e['width']*.76,operation='地上Shiftで助走→Space→空中方向調整' if e['kind']=='dash' else '正面を向く→Space→既存よじ登り',tested_pass=r['passed'],climb_occurred=r['climbed'],tested_seconds=r['seconds'],vertical_ray_loss_m=fall[e['id']]['verticalRayLoss'],fall_note='ギャップ下への鉛直Rayのみ。横速度を持つ実際の落下先・高度損失は未確定'))
+dump('DifficultJumps.json',hard);csvfile('DifficultJumps.csv',hard)
+csvfile('Nodes.csv',[dict(id=k,x=n['p'][0],y=n['p'][1],z=n['p'][2],kind=n['kind'],adjacent_options=len(adj[k]),neighbors=';'.join(sorted(adj[k]))) for k,n in nodes.items()])
+photo_rows=[dict(number=i+1,node=x['node'],x=x['position'][0],y=x['position'][1],z=x['position'][2],yaw=x['yaw'],pitch=x['pitch'],camera_distance=x['currentDistance'],obstructed=x['obstructed'],grounded=x['grounded']) for i,x in enumerate(photos)];csvfile('PlayerViews/Index.csv',photo_rows)
+params={k:json.loads(audit[k]) for k in ['player','controller','climb','camera']};params['bounce']=audit['bounce'];dump('PlayerParameters.json',params)
+old_dist=sum(math.dist(q,r) for q,r in zip(old['main'],old['main'][1:]));new_size=compare['after']['bounds']['size'];old_size=compare['before']['bounds']['size']
+datestr=datetime.datetime.now().strftime('%Y-%m-%d')
+comparisons=[['経路グループ数',len(old['paths']),len(paths)],['Motorで通過した移行数（足場数とは異なる）',len(old['edges']),len(result)],['行き止まり',4,18],['正規解の下降区間',2,6],['RISK＋隠し短縮',3,4],['共用接続点の隣接3方向以上','前回は未集計',len(branches)],['設計順での合流点（入力2以上）','前回は未集計',len(merges)],['同一XZの共有点の高度数','限定的（未集計）',5],['表示Bounds X幅[m]',f'{old_size[0]:.2f}',f'{new_size[0]:.2f}'],['表示Bounds Z幅[m]',f'{old_size[2]:.2f}',f'{new_size[2]:.2f}'],['歩行面高度[m]','135–225','135–225'],['設計中心線の累積距離[m]',f'{old_dist:.1f}',f'{dist[-1]:.1f}'],['Renderer数',compare['before']['renderers'],audit['renderers']],['Collider数',compare['before']['colliders'],audit['colliders']]]
+write('Comparison.md','# 改修前後の比較\n\n同じカメラ位置・角度・表示範囲で撮影しました。`Before_3D` と `After_3D`、`Before_Side` と `After_Side` の各PNGとJSONを参照してください。\n\n| 項目 | V1 | V2 |\n|---|---:|---:|\n'+'\n'.join('| '+' | '.join(map(str,r))+' |' for r in comparisons)+f'\n\n上下交差はV1記録14に対し、V2の歩行走行線の厳密なXZ交点は{len(cross)}です。ただし、V1は経路点間の線を使い、V2は実際の曲線走行メッシュ中心線（ジャンプ空白を除く）を使っています。集計方法が異なるため、倍率比較には使えません。V2の交差はルート乗り換え箇所ではありません。乗り換え用の共有接続点は{len(branches)}箇所ありますが、全ての入出方向の組合せは未検証です。\n\n「実際に移動できる足場数」は、接続点で重なる着地面を含むため一意に数えていません。上表は通過を検証した移行単位です。描画/Colliderオブジェクト数、設計ノード数と混同しないでください。\n\n全体のX/Z範囲はS2/S4固定端点を含むため、迷宮中心だけの密度を表しません。高さはCollider下面を含む表示Boundsでは134.45〜225m、歩行面は135〜225mです。\n\nV1は区間別時間の合計のみで連続走破未測定、V2は連続自動入力513.5秒。比較可能な人間の攻略時間データはありません。\n')
+write('DifficultJumps.md',f'''# 高難度ジャンプの検証
+
+`DifficultJumps.csv / .json` に {len(hard)} 区間を列挙しました。ダッシュ指定 {len(no_dash)}、よじ登り指定104区間です。38区間のShiftなし比較はいずれも失敗し、Shiftありでは成功しています。ただし、同じ踏み切り・入力方法の比較であり、全ての別操作や迂回を否定した証明ではありません。
+
+幅はメッシュ断面の平らな上面幅（名目幅×0.76）です。水平距離は実際の走行線末端から着地面中心までで、着地面端までの空白と区別しています。`gap`は設計パラメータであり、着地面の回転とプレイヤー半径を含む最短空白を直接測った値ではありません。
+
+鉛直Rayによる高度損失候補は、ジャンプ空白の中心付近から最初のColliderまでです。実際の落下時の横速度、下段での接触、マップ外落下は再現していないため、保証された落下先・最小損失ではありません。復帰専用床やネットは追加していません。
+
+最初の区間ごとにテスト用位置へ移動し、既存CharacterControllerとMotorの入力を0.02秒刻みで再生しました。正規解の連続試験は別記録`Continuous.json`です。全ジャンプの人間の成功率は未検証です。
+''')
+write('README.md',f'''# Girls Fall | S3 キャンディ立体迷宮 V2 構造確認資料
+
+資料更新日：{datestr}。本格アート制作前のグレーボックスです。構造承認待ちで、本番シーンには反映していません。
+
+## 試遊するシーン
+
+`{audit['scene']}`
+
+Unityで `Tools → Girls Fall → S3 Candy Labyrinth V2 → 1 - Open Design Graybox`、続けて `2 - Play from S3 Entry (Editor Only)` を選択してください。入口へ移動する処理はEditor専用で、通常ゲームにチェックポイントを追加しません。WASD、Space、左Shift、マウス、ホイールは既存操作です。ゲーム内に正解矢印・色分け・ノードラベルはありません。
+
+## 構造と意図
+
+- 入口(-80,135,-30)、出口(80,225,-160)を維持。共有のプレイヤー性能、S2/S4側の足場、他ステージは変更していません。
+- 先に相互接続ネットワークを設計し、その後、入口から出口までの正規解を選定。109経路群、81ノード、791回のジャンプ/よじ登り等の移行と2バウンド接続です。正規解は34経路群・278移行です。
+- 共用接続点の隣接3〜5方向の分岐が45地点。6領域で接続の組合せと向きが異なり、枝の先で再分岐・合流・ループを作っています。資料の領域区分は物理的な階ではありません。
+- 同じXZ=(0,-80)の接続点が144/159/174/189/204mに重なります。最上層の領域5は既存S4景観ケーキとの干渉を避け、X+40m/Z−20m移動しました。領域内の経路は他の領域の上や下を通ります。
+- 行き止まり18箇所。各FからDJへ進んだ先でX/Zに分岐し、HからのY枝もあります。高い方へ進んでも必ず先へ通じる構造にはしていません。行き止まりとその根元の引き返し174試行を検証しました。
+- 正規解に7mの下降が6箇所。177.5→170.5mなど、各領域のC→Dで下降した後、入口方向への折り返しを含む次の接続へ向かいます。これは設計グラフ上の正規解で、全ての未想定ジャンプによる省略を否定したものではありません。
+- RISK短縮3本と隠し短縮1本は独立した別ステージではなく共用ノードから分岐・再合流します。通常解とはゲーム内の色・材質を分けていません。
+- グミは2B付近の上段観察ループ、マシュマロは5E付近の局所バウンドループに既存Prefabをそのまま使用。グミ出口の横断経路が他枝と干渉したため、局所ループへ変更し、頭上の発射空間を確保しました。共有Prefab/ジャンプ高度は変更していません。
+- 旧S3ルートはこの検証コピー内から撤去済み。見た目のキャンディメッシュをそのままMeshColliderとして使用し、よじ登り先のチョコ面には見た目と一致する固定BoxColliderを使用。透明な連続橋や復帰専用構造は追加していません。
+
+## 検証結果
+
+| 検証 | 結果 | 範囲 |
+|---|---|---|
+| 個別移行 | 791/791通過 | 実Motor・CharacterController、開始点ごとにテスト用移動 |
+| 正規解の連続入力 | 278/278通過・{continuous['seconds']:.1f}秒 | 最初だけ位置を設定、途中テレポートなし。既知経路の自動入力 |
+| 行き止まり/枝根元の逆走 | 174/174通過 | 段差の戻りと曲線部分の歩行を含む |
+| 短縮/グミ帰路の反復 | 78/78通過 | P102/103/105/106/111の26移行×3回 |
+| ダッシュ比較 | {len(no_dash)}/{len(no_dash)} Shiftあり成功・なし失敗 | 同じ踏み切り/入力手順。あらゆる代替操作の否定ではない |
+| グミ/マシュマロ | 4試験通過、いいね増加0 | 各3連続バウンドと分岐着地、実際のTime.timeで検証 |
+| プレイヤー視点 | 18地点19方向・撮影方向の押し込み0 | 既存カメラ、通常距離3m。各地点で6方向を試し開いた方向を選択 |
+
+**初見で正解が見抜きにくいか、探索が面白いか、行き止まりに納得感があるかは未検証です。** 自動入力は経路を知っており、人間の初見プレイを代替しません。19枚の写真（18地点＋上層の別角度）は各地点へテスト用に移動して撮影したもので、連続走破の証拠写真ではありません。
+
+## 図と画像
+
+- `01_3D_Front`〜`04_3D_Right`：新V2を実Unityシーンから撮影した4方向の全体図、4096×3072。
+- `05_Front_Altitude`〜`08_Right_Altitude`：正投影・高度目盛りと開発用経路線。目盛りは5m。色分けは資料のみ。
+- `09_Full_Top`：全体の正投影平面図。`Band_0`〜`Band_3`：134〜155 / 155〜175 / 175〜200 / 200〜226mで実メッシュ三角形を切り分けた平面図。134/226は表面厚や境界を取りこぼさない撮影範囲です。
+- `10_Exploded`：高度帯ごとに0/35/70/105mだけ上へ離した**資料用の分解表示**。実際の座標ではありません。帯間接続は`Connections.svg`と各ノードの実高度で確認してください。
+- `Connections.svg`：全ノード・経路接続。正規解/他の共用探索接続/RISK/短縮/行き止まり/下降/バウンド。各P番号をPaths.csvと照合できます。
+- `Elevation.svg / .csv`：正規解の高度推移。横軸は設計中心線の3D累積距離（{dist[-1]:.1f}m）、縦軸はワールド高度。
+- `PlayerViews/`：主要分岐18地点の19枚。正解ラベルなしの通常プレイヤーカメラ。PNGごとのJSONに位置・向き・接地・カメラ距離を保存。
+- `Before_3D / After_3D`、`Before_Side / After_Side`：同じ位置・角度・画角・表示Boundsの比較。`Comparison.md`に数値比較と集計上の制限。
+- `Review.html`：画像と図をまとめて閲覧できます。
+
+## データと計数方法
+
+`Plan.json`が設計ネットワーク、`Nodes/Paths/Edges.json`とCSVが抽出データです。Nodesの隣接数は共有点から通じる異なる接続先の数で、往路に戻る候補も含みます。合流は設計順の入力が2以上の点で{len(merges)}地点。全入出方向の操作組合せを総当たりした値ではありません。
+
+歩行走行線同士のXZ上の上下交差は{len(cross)}件（高さ差2.5m以上）。単に見た目が交差する点で、乗り換え可能点とは分けています。共有乗り換え接続点は45箇所ですが、全組合せは未検証。集計基準と交点はMetrics.json / SpatialCrossings.jsonに記載しました。目標50〜70を満たすために数を調整していません。
+
+`DifficultJumps.csv / .json / .md`：難所142区間の位置・距離・上面幅・必要操作・試験結果・下方Rayの高度損失候補。実際の失敗時の着地点は横速度次第なのでRayの値を復帰保証として扱わないでください。
+
+`PlayerParameters.json`：現シーンのMotor/CharacterController/よじ登り/カメラのシリアライズ値。Walk3.5m/s、Dash倍率2（最高7m/s）、Jump初速7m/s、重力−20m/s²、空中制御0.75。通常ジャンプの理論高度1.225m。過去同性能・0.02秒刻みの実測は高さ1.156m、通常水平2.380m、ダッシュ4.760mで、今回新たな平地専用計測はしていません。`Historical_MovementMeasurements.json`は過去記録として同梱。グミ6.125m、マシュマロ0.6125mはPrefab指定高度で、今回の最大高度実測値ではありません。
+
+## 保護・再生成・性能
+
+元V1シーンと生成コードのバックアップは`Backup/`に保管しています（ZIPの容量削減のためZIPには含めません）。原本V1シーンは上書きせず、V2のみ保存しました。S3外の全シリアライズコンポーネント指紋は生成前後・最終監査で一致：`{audit['outsideS3Hash']}`。ゲームシステムや共有Prefabを編集していません。Gitの既存変更は破棄せず、コミット・Pushもしていません。
+
+V2のRendererは{audit['renderers']}、Colliderは{audit['colliders']}、三角形は{audit['triangles']:,}。V1のRenderer1900/Collider387に対し経路単位に描画メッシュを結合し、赤白テクスチャ512pxと共有2材質を使っています（既存Prefabの材質は別）。これはS3ルート部分の静的集計で、FPS・GPU時間・ビルド負荷を証明する値ではありません。ビルドでの性能測定は未実施です。
+
+`Source/`に生成Python、C#生成/撮影/検証、補正JSONを同梱。plan.pyはプロジェクトを直接書き換えずPlan.jsonを作成し、Build.csをUnity MCP内でコンパイルしてV1から検証コピーを再生成します。保存シーンは同じ生成コードから再生成後に全791区間を再検証しています。撮影用オブジェクトと追加比較シーンは終了時に除去し、Play Modeも停止済みです。
+
+## 未検証・次の確認
+
+1. 初見の探索難易度、正解が目立たないか、同じ分岐の繰り返しと感じないか。
+2. 人間が狭い曲線へ安定して着地できるか。全ての踏み切りとカメラ角度を総当たりしていません。
+3. 意図しない経路間ジャンプ、下降の省略、全ての組合せによるショートカット。
+4. 全S1〜S6の通しプレイ、交換所・セーブUIの操作回帰（実装は無変更）。
+5. ビルドでのFPS、GPU/CPUフレーム時間、メモリ測定。
+
+まずこの構造を試遊して確認してください。承認を得てから本格アート制作へ進みます。
+''')
+# Standalone local review page (all media remain actual Unity captures or data plots).
+imgs=['01_3D_Front','02_3D_Back','03_3D_Left','04_3D_Right','05_Front_Altitude','06_Back_Altitude','07_Left_Altitude','08_Right_Altitude','09_Full_Top','Band_0','Band_1','Band_2','Band_3','10_Exploded','Before_3D','After_3D','Before_Side','After_Side']
+page=['<!doctype html><html lang="ja"><meta charset="utf-8"><title>S3 V2 構造レビュー</title><style>body{font:17px Meiryo,sans-serif;background:#faf5fb;color:#403348;margin:30px}img{width:100%;background:#151b27}figure{margin:0 0 32px}figcaption{padding:12px;background:white}a{color:#78509b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}h1{font-size:28px}</style><h1>Girls Fall | S3 V2 構造確認</h1><p>全791区間、正規解278移行、逆走174試行通過。初見探索の面白さは未検証。<a href="README.md">README</a> / <a href="Comparison.md">比較資料</a></p><div class="grid">']
+for name in imgs:page.append(f'<figure><a href="{name}.png"><img loading="lazy" src="{name}.png"></a><figcaption>{html.escape(name)} | Unity実シーン撮影</figcaption></figure>')
+page.append('</div><h2>攻略接続と高度推移（開発資料専用）</h2><p><a href="Connections.svg">接続図を拡大</a></p><img loading="lazy" src="Connections.svg"><img loading="lazy" src="Elevation.svg"><h2>通常プレイヤーカメラ18地点</h2><p>地点へ移動して撮影。正解ラベルなし。全方向の視認性を保証する写真ではありません。</p><div class="grid">')
+for f in sorted((O/'PlayerViews').glob('Player_*.png')):page.append(f'<figure><a href="PlayerViews/{f.name}"><img loading="lazy" src="PlayerViews/{f.name}"></a><figcaption>{f.stem}</figcaption></figure>')
+page.append('</div></html>');write('Review.html','\n'.join(page))
+shutil.copyfile('GirlsFall_MapDocumentation/10_PlayerParameters/MovementMeasurements.json',O/'Historical_MovementMeasurements.json')
+source=O/'Source';source.mkdir(exist_ok=True)
+for f in W.iterdir():
+ if f.is_file():shutil.copyfile(f,source/f.name)
+for name in ['BendOverrides.json','ShapeOverrides.json','EdgeOverrides.json','ExcludedPaths.json']:shutil.copyfile(O/name,source/name)
+print(json.dumps(metric,ensure_ascii=False,indent=2))

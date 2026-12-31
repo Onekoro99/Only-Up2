@@ -1,0 +1,112 @@
+Girls Fall｜S2_Fork2_SAFE チョコレート吊り橋・代表区間
+2026-12-06
+
+1. 今回の制作範囲
+最新の開発シーン CandyKingdom_MarshmallowPrototype を調査し、S2_Fork2_SAFE/Continuous_Roof_Ledge_Bridge の一部だけを制作しました。
+元の橋は水平延長約257.03m、幅3.6m、高度85〜103mです。
+代表区間は中心線インデックス37〜49、約35.86m・3スパン。上面中心は(-239.934,93.898,-36.914)から(-209.320,95.733,-18.859)です。
+この約36mに床30枚、大型支柱8本、小型支柱18本、上側と補助の編みロープ、吊りロープ、ハート18個、ランタン12個、クリーム飾りを配置しました。
+ワッフル建築物の屋根へ接続する支持部も設けました。残り約221mは元の表示を維持しています。橋全体や他ステージへは展開していません。
+
+2. Blenderで新規制作したアセット
+DeckSlab：厚みのある床。3列×2段のチョコレート区画、溝、丸い縁、側面の白チョコライン。
+MajorPost：彫刻したチョコ支柱、白チョコの螺旋、根元のクリーム、ホイップ、チェリー。
+MinorPost：高さと形状の異なる小支柱。白チョコと小さいホイップを配置。
+WhippedCream：ねじりと絞りのあるホイップ形状。
+Cherry：光沢のあるチェリーと軸。
+HeartCandy：厚みと丸い縁、白い縁取りを持つピンクのハート。
+CandyLantern：チョコ製フレーム、暖色のキャンディ窓、ミント色の笠、吊り下げ部。
+BraidedRope：ミルクチョコと白チョコの3本編みロープ。
+CreamSwag：橋の側面へ取り付けるクリームの曲線と滴。
+ConnectionShoe：白チョコの留め具を持つチョコレート製の接続金具。
+以上10種類をPrefab化。各モデルの軽量版も作成しました。既存のBlenderシーンは削除せず、別の制作シーンを追加して保存しています。
+外部の有料3D生成サービスや購入アセットは使用していません。
+
+3. 形状・配置と参考画像との比較
+再現した要素：分割された板チョコ、白チョコを巻いた支柱、ホイップとチェリー、たるんだ編みロープ、細い吊りロープ、ハート、暖色ランタン、クリームの側面装飾。
+床は既存の曲線と傾斜に合わせて変形し、大きな隙間や曲がり角の重なりを抑えています。支柱の下には横桁と接続金具を追加し、ロープの下端は床の側面へ取り付けました。
+初回のUnity確認で床の陰影と色味を調整し、支持部やクリームが浮いて見える箇所も修正しました。
+ミルクチョコを中心にダーク／ホワイトの床を少数混ぜ、9種類の専用共有マテリアルを使用しています。
+参考画像との差：既存の幅・曲線・高低差に合わせた3スパンの構造です。ランタンはEmissionで暖色を表現し、周囲へ光を投射する追加リアルタイムLightは使っていません。建築物や空のアートは既存のままです。
+
+4. Colliderと既存データ
+元の橋のMesh ColliderとMesh参照はそのままです。連続して歩く床の当たり判定を再利用し、細い溝で引っ掛からない構造にしています。
+元Rendererは無効化しましたが、代表区間外の元の見た目は別の表示用メッシュとして残しています。
+新しい支柱・ロープ・装飾・床表示モデルにColliderは追加していません。見えない手すりや落下防止壁も追加していません。
+シーンのCollider数：変更前後とも3,515個。新しい代表区間のCollider：0個。
+作業前シーンと全既存YAMLオブジェクトを照合し、既存の差分は対象RendererのEnabledと、S2_Fork2_SAFEに新しい子Hierarchyを加えた2件だけでした。既存オブジェクトの削除0。
+S2_Fork1_SAFEのマシュマロ、S2_Fork1_RISK、S2_Fork2_RISK、他ステージ、プレイヤー操作、カメラ、セーブ・交換所などのシステムは変更していません。本番シーンにも反映していません。
+
+5. Play Modeでの動作確認
+実際のCharacterControllerと既存PrototypePlayerMotorへ0.02秒刻みで入力した自動操作による検証です。人間の手動プレイとは区別します。
+・元の橋全体257mの中心線86区間を通常移動で通過：約73.40秒。
+・同じ区間をダッシュで通過：約36.79秒。
+・旧表示と新表示を切り替えた前後の比較で、両方の所要時間は同じでした。
+・代表区間の手前、内部、出口付近の5地点で、通常ジャンプと助走したダッシュジャンプを各1回、計10ケース着地できました。
+・引っ掛かりや床のすり抜けによる停止はありませんでした。
+・側面へ4.2m進み、既存の下段Roof_Return_Rampへ約0.81m下がる挙動を確認しました。新しい手すりが落下を防ぐことはありません。
+・Gameビューの通常視点で進路を視認できることを確認しました。
+・最終確認時のUnity Consoleエラー0件。
+全ゲームの走破、自由なカメラ回転の全角度、全接触パターン、全ショートカットの網羅検証ではありません。
+
+6. パフォーマンス
+各スパンは共有マテリアル別にメッシュをまとめ、3つのLODGroupで近景／遠景を切り替えます。通常描画用LODとは別に、床や支柱の影を軽量メッシュで表現しています。細い装飾の影は省きました。
+新規のUpdate処理、実行中のメッシュ生成、リアルタイムLightはありません。シーンのLightは既存の1個のままです。
+初期版の描画三角形約420万から、影の調整後は約323万へ削減しました。数字には既存シーンと影の描画も含まれます。
+
+最終のEditor Gameビュー計測（表示OFF／ON、各8秒・最初の2秒を除外）：
+Unity 6000.3.25f1、URP-HighFidelity、High Fidelity、GTX 1660、i5-9400F、1191×542、VSync 1。
+表示OFF：平均6.82ms、約146.5FPS、Draw Calls/Batches 2,290、SetPass 50、描画三角形2,267,305。
+表示ON ：平均6.38ms、約156.8FPS、Draw Calls/Batches 2,405、SetPass 50、描画三角形3,230,368。
+短時間のEditor計測には変動があり、FPSが上がったことを性能改善とは評価していません。この条件ではフレーム時間の悪化は見られませんでしたが、描画三角形は増加しています。
+Profilerの確保済みメモリ中央値は約431.41→432.33MB。ただし表示OFFでも新規アセットはロード済みであり、アセット導入前後の総メモリ比較ではありません。
+CPU単独時間、GPU Frame Time、ビルド版、フルHD以上の解像度は未測定です。全257mへの展開前には、遠景ロープや生成メッシュの追加軽量化も検討します。
+
+7. Inspectorと再利用
+新Hierarchy Chocolate_Suspension_Pilot のChocolateBridgeSettingsで、幅、板チョコ長、床の配置率、支柱高・間隔、ロープ半径・たるみ、装飾密度、ランタン間隔、マテリアルを設定できます。日本語Tooltip付きです。
+Inspectorの「代表区間を再生成」はEditor専用です。Play中は無効になります。
+今回は元Colliderの幅3.6mを固定で維持しているため、BridgeWidthは表示用の設定です。幅を変えた場合は当たり判定を別途検討する必要があります。
+今回の承認前の範囲はインデックス37〜49に制限し、誤って橋全体へ展開しないようにしています。
+
+8. ファイルとバックアップ
+作業シーン：
+C:/Users/9shun/UnityProjects/Only-Up2/Assets/GirlsFall/MarshmallowPrototype_20261130/Scenes/CandyKingdom_MarshmallowPrototype.unity
+新規アセット・Prefab・生成メッシュ：
+C:/Users/9shun/UnityProjects/Only-Up2/Assets/GirlsFall/ChocolateBridgePilot_20261206/
+Inspector設定：
+C:/Users/9shun/UnityProjects/Only-Up2/Assets/GirlsFall/ChocolateBridgePilot_20261206/Runtime/ChocolateBridgeSettings.cs
+生成とマテリアル／モデル取り込み：
+C:/Users/9shun/UnityProjects/Only-Up2/Assets/GirlsFall/ChocolateBridgePilot_20261206/Editor/ChocolateBridgeBuilder.cs
+試遊と検証：
+C:/Users/9shun/UnityProjects/Only-Up2/Assets/GirlsFall/ChocolateBridgePilot_20261206/Editor/ChocolateBridgeChecks.cs
+Blender制作ファイル・制作スクリプト・モデルデータ：
+C:/Users/9shun/UnityProjects/Only-Up2/ArtSource/ChocolateBridgePilot_20261206/
+作業前Unityシーン：
+C:/Users/9shun/UnityProjects/Only-Up2/Backups/ChocolateBridgePilot_20261206/BeforeChocolateBridge.unity
+作業前Blenderファイル：
+C:/Users/9shun/UnityProjects/Only-Up2/ArtSource/ChocolateBridgePilot_20261206/BeforeBridgeArt.blend
+検証JSONと撮影画像：
+C:/Users/9shun/UnityProjects/Only-Up2/Captures/ChocolateBridgePilot_20261206/
+Gitの既存変更は破棄せず、コミット・Pushもしていません。
+
+9. 撮影画像
+この報告と同じ出力フォルダに以下の画像を保存しました。
+Before.png：変更前。同じ斜め上方のカメラで比較。
+After_Diagonal.png：代表3スパンの斜め上方。
+Side.png：橋の側面。
+Closeup.png：支柱、床、ハート、ランタンの近景。
+Waffle_Connection.png：ワッフル建築物との接続部分。
+Player_Final.png：HUDを含む実際のGameビュー。
+Before／側面／近景などはUnityカメラで撮影した画像で、生成AIによる完成予想図ではありません。
+
+10. 試遊と表示の復元
+Tools → Girls Fall → Chocolate Suspension Pilot → 1 - Open Latest Prototype
+続いて 3 - Play Representative Span を選ぶと、代表区間の直前から試遊できます。
+元の見た目へ戻す場合はPlay停止後、2 - Restore Original Visual。
+チョコ橋へ戻す場合は、4 - Use Chocolate Pilot。
+切り替えは表示用だけで、元Colliderを変更しません。現在はチョコ橋の代表区間が有効な状態で保存しています。
+
+11. 未確認事項と次の段階
+人間による操作感・自由カメラ全方向の確認、ビルド版での負荷、遠距離から全体を見た際の追加最適化は未完了です。
+試作過程の旧生成メッシュは専用フォルダに保持しています。橋全体へ展開する前に、不要な生成出力の整理と追加軽量化が改善候補です。
+まずは床の色味、支柱の高さ、装飾密度、ランタンの雰囲気をご確認ください。品質承認後に、残る区間へ展開します。

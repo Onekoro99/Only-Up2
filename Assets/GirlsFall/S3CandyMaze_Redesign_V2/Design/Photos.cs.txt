@@ -1,0 +1,20 @@
+using System;using System.IO;using System.Linq;using System.Collections.Generic;using UnityEngine;using UnityEditor;using OnlyUpPrototype;using Newtonsoft.Json;
+namespace GirlsFall.S3MazeV2 {public static class Photos {
+ public static object Shot(int index){
+  var ids=new[]{"0A","0E","0DJ","1A","1F","1DJ","2A","2H","2DJ","3A","3F","3DJ","4A","4E","4DJ","5A","5H","5DJ","5H"};
+  var plan=Maze.Plan();var n=plan["nodes"].First(x=>(string)x["id"]==ids[index]);var p=Maze.V(n["p"]);
+  var m=UnityEngine.Object.FindFirstObjectByType<PrototypePlayerMotor>();var fall=m.GetComponent<FallTracker>();var likes=m.GetComponent<GirlsFall.LikesSystem>();var c=Camera.main.GetComponent<ThirdPersonOrbitCamera>();m.enabled=false;fall.enabled=false;c.enabled=false;
+  m.Teleport(p+Vector3.up*.16f,Quaternion.identity);fall.ResetTracking();for(int k=0;k<20;k++)m.Simulate(Vector2.zero,false,.02f,false);likes.CancelUnconfirmedFallForManualReturn();
+  foreach(var text in UnityEngine.Object.FindObjectsByType<TextMesh>(FindObjectsInactive.Include,FindObjectsSortMode.None)){var r=text.GetComponent<Renderer>();if(r)r.forceRenderingOff=true;}
+  var preview=UnityEngine.Object.FindFirstObjectByType<GirlsFall.CandyAreaGraybox.CandyAreaPreview>();if(preview)preview.enabled=false;
+  // Only normal player look/zoom controls are used. No camera collision or performance settings are changed.
+  Vector3 toward=Vector3.ProjectOnPlane(new Vector3((int)n["cell"]==5?40:0,p.y,(int)n["cell"]==5?-100:-80)-p,Vector3.up);float yaw=toward.sqrMagnitude>.1f?Quaternion.LookRotation(toward).eulerAngles.y:45;
+  if(index==18)yaw+=90;c.SetZoomDistance(c.DefaultDistance);c.ApplyLook(new Vector2(Mathf.DeltaAngle(c.Yaw,yaw)/c.Sensitivity,(c.Pitch-10)/c.Sensitivity));c.SnapToTarget();
+  var observations=new List<object>();float best=-1,bestYaw=yaw;
+  foreach(float turn in new[]{0f,45f,-45f,90f,-90f,180f}){float candidate=yaw+turn;c.ApplyLook(new Vector2(Mathf.DeltaAngle(c.Yaw,candidate)/c.Sensitivity,0));c.SnapToTarget();for(int k=0;k<20;k++)c.Tick(.02f);observations.Add(new{yaw=c.Yaw,distance=c.CurrentDistance,obstructed=c.IsObstructed});if(c.CurrentDistance>best+.05f){best=c.CurrentDistance;bestYaw=candidate;}}
+  c.ApplyLook(new Vector2(Mathf.DeltaAngle(c.Yaw,bestYaw)/c.Sensitivity,0));c.SnapToTarget();for(int k=0;k<30;k++)c.Tick(.02f);
+  string name="Player_"+(index+1).ToString("00")+"_"+ids[index];Directory.CreateDirectory(Maze.Out+"/PlayerViews");string file=Maze.Out+"/PlayerViews/"+name+".png";
+  var data=new{node=ids[index],position=Maze.A(m.transform.position),grounded=m.IsGrounded,cameraPosition=Maze.A(c.transform.position),yaw=c.Yaw,pitch=c.Pitch,targetDistance=c.TargetDistance,currentDistance=c.CurrentDistance,obstructed=c.IsObstructed,playerHidden=c.IsPlayerHidden,viewsTried=observations,mode="existing player camera; staged node, not a clear test",width=Screen.width*4,height=Screen.height*4};
+  File.WriteAllText(file+".json",JsonConvert.SerializeObject(data,Formatting.Indented));ScreenCapture.CaptureScreenshot(file,4);return data;
+ }
+}}

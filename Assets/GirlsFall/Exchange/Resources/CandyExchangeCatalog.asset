@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb84eb72a474685408af4394c460f259, type: 3}
+  m_Name: CandyExchangeCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::GirlsFall.CandyExchangeCatalog
+  items:
+  - id: candy_platform
+    displayName: "\u30AD\u30E3\u30F3\u30C7\u30A3\u8DB3\u5834"
+    kind: 0
+    price: 50
+    prefab: {fileID: 3814173313648896489, guid: 3428f49a3ebdf594a84ab8921d371b8a,
+      type: 3}
+    icon: {fileID: 5245897857448202923, guid: 2a243bdaec1173849a11be41d50ff042, type: 3}
+  - id: candy_cannon
+    displayName: "\u30AD\u30E3\u30F3\u30C7\u30A3\u5927\u7832"
+    kind: 1
+    price: 150
+    prefab: {fileID: 5992813700929737177, guid: c2af60b88543ce848837f3482586b95c,
+      type: 3}
+    icon: {fileID: 21300000, guid: 3809f0caf5407094a99dd098b1525a3f, type: 3}

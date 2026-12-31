@@ -1,0 +1,1 @@
+using UnityEngine; namespace GirlsFall.CandyAreaGraybox { public sealed class GrayboxStageSurface:MonoBehaviour { [Range(1,6),Tooltip("この地形へ着地したときの現在ステージ番号です。落下を禁止したり、進行を保存したりする設定ではありません。")] public int stage=1; } }

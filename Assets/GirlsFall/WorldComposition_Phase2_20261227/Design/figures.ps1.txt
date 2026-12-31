@@ -1,0 +1,23 @@
+Add-Type -AssemblyName System.Drawing
+$base=Join-Path (Get-Location) 'outputs/GirlsFall_WorldComposition_Phase2'
+foreach($name in @('Footprints','FallColumns')) {
+ [xml]$doc=[IO.File]::ReadAllText((Join-Path $base ('02_Proposal/'+$name+'.svg')));$root=$doc.DocumentElement
+ $bmp=[Drawing.Bitmap]::new([int]$root.width,[int]$root.height);$g=[Drawing.Graphics]::FromImage($bmp);$g.SmoothingMode=[Drawing.Drawing2D.SmoothingMode]::AntiAlias;$g.TextRenderingHint=[Drawing.Text.TextRenderingHint]::AntiAliasGridFit;$g.Clear([Drawing.ColorTranslator]::FromHtml('#fbf8fc'))
+ foreach($n in $root.ChildNodes){
+  $stroke=if($n.stroke){[Drawing.ColorTranslator]::FromHtml($n.stroke)}else{[Drawing.Color]::DarkSlateGray};$pen=[Drawing.Pen]::new($stroke, $(if($n.'stroke-width'){[single]$n.'stroke-width'}else{1}))
+  if($n.'stroke-dasharray'){$pen.DashStyle=[Drawing.Drawing2D.DashStyle]::Dash}
+  $fill=if($n.fill -and $n.fill -ne 'none'){[Drawing.ColorTranslator]::FromHtml($n.fill)}else{[Drawing.Color]::Transparent};$alpha=if($n.'fill-opacity'){[int](255*[double]$n.'fill-opacity')}else{255};$brush=[Drawing.SolidBrush]::new([Drawing.Color]::FromArgb($alpha,$fill))
+  switch($n.LocalName){
+   'rect' {if($n.x){$g.FillRectangle($brush,[single]$n.x,[single]$n.y,[single]$n.width,[single]$n.height);$g.DrawRectangle($pen,[single]$n.x,[single]$n.y,[single]$n.width,[single]$n.height)}}
+   'circle' {$r=[single]$n.r;$g.FillEllipse($brush,[single]$n.cx-$r,[single]$n.cy-$r,$r*2,$r*2)}
+   'polyline' {$points=[Drawing.PointF[]]@($n.points.Trim() -split '\s+'|ForEach-Object {$xy=$_ -split ',';[Drawing.PointF]::new([single]$xy[0],[single]$xy[1])});if($points.Length -gt 1){$g.DrawLines($pen,$points)}}
+   'text' {$size=if($n.class -eq 'title'){30}elseif($n.class -eq 'small'){14}else{18};$font=[Drawing.Font]::new('Meiryo',$size,$(if($n.class -eq 'title'){[Drawing.FontStyle]::Bold}else{[Drawing.FontStyle]::Regular}),[Drawing.GraphicsUnit]::Pixel);$g.DrawString($n.InnerText,$font,[Drawing.Brushes]::DarkSlateGray,[single]$n.x,[single]$n.y-$size*1.12);$font.Dispose()}
+  };$brush.Dispose();$pen.Dispose()
+ };$bmp.Save((Join-Path $base ('02_Proposal/'+$name+'.png')),[Drawing.Imaging.ImageFormat]::Png);$g.Dispose();$bmp.Dispose()
+}
+function Sheet($files,$titles,$outName,$cols) {
+ $tw=1600;$th=1260;$rows=[int][Math]::Ceiling($files.Count/$cols);$bmp=[Drawing.Bitmap]::new($tw*$cols,$th*$rows);$g=[Drawing.Graphics]::FromImage($bmp);$g.Clear([Drawing.ColorTranslator]::FromHtml('#f2edf7'));$g.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic;$font=[Drawing.Font]::new('Meiryo',28,[Drawing.FontStyle]::Bold,[Drawing.GraphicsUnit]::Pixel)
+ for($i=0;$i -lt $files.Count;$i++){$x=($i%$cols)*$tw;$y=[int]([Math]::Floor($i/$cols)*$th);$g.DrawString($titles[$i],$font,[Drawing.Brushes]::DarkSlateGray,[single]($x+15),[single]($y+12));$im=[Drawing.Bitmap]::new((Join-Path $base $files[$i]));$scale=[Math]::Min($tw/$im.Width,($th-60)/$im.Height);$w=[int]($im.Width*$scale);$h=[int]($im.Height*$scale);$g.DrawImage($im,[int]($x+($tw-$w)/2),[int]($y+60),$w,$h);$im.Dispose()};$bmp.Save((Join-Path $base $outName),[Drawing.Imaging.ImageFormat]::Png);$font.Dispose();$g.Dispose();$bmp.Dispose()
+}
+Sheet @('02_Proposal/01_3D_Front.png','02_Proposal/05_Top.png','02_Proposal/06_Front.png','03_Comparisons/Current_3DFront.png','03_Comparisons/Proposed_3DFront.png','02_Proposal/Footprints.png') @('提案A｜3D容積図（非プレイアブル）','提案A｜平面図','提案A｜高度付き正面図','現行｜実装済み攻略ルート','提案A｜同一カメラでの容積比較','現行・提案｜配置範囲の比較') '00_重要資料/00_構図案A_一覧.png' 3
+Sheet @('03_Comparisons/Current_3DFront.png','03_Comparisons/Proposed_3DFront.png','03_Comparisons/Current_Top.png','03_Comparisons/Proposed_Top.png') @('現行｜実装済みルート','提案A｜未承認の容積模型','現行｜平面','提案A｜平面') '03_Comparisons/Comparison_Contact.png' 2

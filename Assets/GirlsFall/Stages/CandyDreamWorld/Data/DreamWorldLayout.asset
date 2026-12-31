@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9fcf44af606e744b8da2f2cb7d6628e, type: 3}
+  m_Name: DreamWorldLayout
+  m_EditorClassIdentifier: Assembly-CSharp::GirlsFall.DreamWorld.DreamWorldLayoutDefinition
+  worldSize: {x: 600, y: 600}
+  worldHeight: 300
+  startPosition: {x: -240, y: 20.1, z: -240}
+  goalPosition: {x: -70, y: 300, z: 240}
+  areas:
+  - id: 1
+    displayName: "\u30B9\u30BF\u30FC\u30C8\u53F0\u5730"
+    kind: 0
+    centerXZ: {x: -230, y: -230}
+    footprint: {x: 100, y: 100}
+    baseHeight: 0
+    topHeight: 20
+    playableHeightBand: {x: 0, y: 20}
+    yaw: 0
+  - id: 2
+    displayName: "\u30AF\u30C3\u30AD\u30FC\u306E\u5D16"
+    kind: 1
+    centerXZ: {x: -185, y: -50}
+    footprint: {x: 120, y: 160}
+    baseHeight: 0
+    topHeight: 80
+    playableHeightBand: {x: 20, y: 80}
+    yaw: 0
+  - id: 3A
+    displayName: "\u30B1\u30FC\u30AD\u5C71A"
+    kind: 2
+    centerXZ: {x: -80, y: 135}
+    footprint: {x: 130, y: 130}
+    baseHeight: 10
+    topHeight: 115
+    playableHeightBand: {x: 80, y: 115}
+    yaw: 8
+  - id: 3B
+    displayName: "\u30B1\u30FC\u30AD\u5C71B"
+    kind: 2
+    centerXZ: {x: 95, y: 95}
+    footprint: {x: 130, y: 130}
+    baseHeight: 20
+    topHeight: 140
+    playableHeightBand: {x: 105, y: 140}
+    yaw: -14
+  - id: 3C
+    displayName: "\u30AF\u30EA\u30FC\u30E0\u5CA9\u5C71"
+    kind: 3
+    centerXZ: {x: 155, y: -75}
+    footprint: {x: 110, y: 130}
+    baseHeight: 30
+    topHeight: 160
+    playableHeightBand: {x: 130, y: 160}
+    yaw: 12
+  - id: 4A
+    displayName: "\u6D6E\u904A\u5CF6A"
+    kind: 4
+    centerXZ: {x: 255, y: -15}
+    footprint: {x: 60, y: 60}
+    baseHeight: 130
+    topHeight: 185
+    playableHeightBand: {x: 160, y: 185}
+    yaw: 0
+  - id: 4B
+    displayName: "\u6D6E\u904A\u5CF6B"
+    kind: 4
+    centerXZ: {x: 240, y: 125}
+    footprint: {x: 80, y: 80}
+    baseHeight: 155
+    topHeight: 215
+    playableHeightBand: {x: 185, y: 215}
+    yaw: 15
+  - id: 4C
+    displayName: "\u6D6E\u904A\u5CF6C"
+    kind: 4
+    centerXZ: {x: 100, y: 235}
+    footprint: {x: 90, y: 70}
+    baseHeight: 180
+    topHeight: 240
+    playableHeightBand: {x: 215, y: 240}
+    yaw: -8
+  - id: 5
+    displayName: "\u304A\u83D3\u5B50\u306E\u57CE"
+    kind: 5
+    centerXZ: {x: -70, y: 240}
+    footprint: {x: 110, y: 100}
+    baseHeight: 175
+    topHeight: 240
+    playableHeightBand: {x: 240, y: 300}
+    yaw: 0
+  bridgeWidth: 5
+  showRouteGuides: 1
+  routeGuideWidth: 1.3
+  farClipDistance: 1500
+  fogDensity: 0.0008

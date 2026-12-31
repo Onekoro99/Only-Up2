@@ -1,0 +1,48 @@
+import json,math,pathlib,csv
+O=pathlib.Path('outputs/s3-candy-maze');O.mkdir(exist_ok=True)
+paths=[];edges=[];nodes=[]
+hubs=[[-80,135,-30],[-40,145,-10],[40,156,-25],[70,166,-85],[10,177,-120],[-20,169,-70],[70,187,-30],[120,199,-85],[30,192,-120],[-5,210,-60],[90,220,-90],[80,225,-160]]
+def steps(dy,hard=False):
+ if dy<0:
+  n=max(3,math.ceil(-dy/2.8));return [dy/n]*n
+ out=[];cycle=[1.65 if hard else 1.55,.7,.85,1.55,.65]
+ while dy>1e-5:
+  v=min(cycle[len(out)%len(cycle)],dy)
+  if 1.05<v<1.35:v/=2
+  out.append(v);dy-=v
+ return out
+def leg(a,b,ident,category,bend=8):
+ rises=steps(b[1]-a[1],category=='risk'); n=len(rises)
+ # Some equal-height dash transfers are inserted; vertical pattern is deliberately irregular.
+ for k in range(n//5):rises.insert(min(len(rises),3+k*6),0)
+ n=len(rises);dx=b[0]-a[0];dz=b[2]-a[2];L=math.hypot(dx,dz);perp=[-dz/L,dx/L] if L else [1,0]
+ pts=[a[:]];y=a[1]
+ for i,r in enumerate(rises):
+  t=(i+1)/n;y+=r;s=math.sin(t*math.pi)*bend
+  pts.append([a[0]+dx*t+perp[0]*s,y,a[2]+dz*t+perp[1]*s])
+ # prevent a tiny short run caused by a short high-rise leg
+ for i,(p,q) in enumerate(zip(pts,pts[1:])):
+  dy=q[1]-p[1];kind='mantle' if dy>=1.35 else 'drop' if dy<-.2 else 'dash' if (i%5==2 or category=='risk' and i%3==1) and dy<=.85 else 'jump'
+  gap=.14 if kind=='mantle' else 1.0 if kind=='drop' else (3.5 if category=='risk' else 3.15) if kind=='dash' else .8
+  length=math.hypot(q[0]-p[0],q[2]-p[2])
+  if length<gap+2.2 and kind=='dash':kind='jump';gap=.8
+  edges.append(dict(id=f'{ident}_{i:02}',path=ident,category=category,a=p,b=q,kind=kind,gap=gap,deltaY=dy,centerDistance=length,width=(.62 if category=='risk' else .78 if i%3 else .66),landingWidth=(1.15 if kind=='mantle' else .85 if category=='risk' else 1.15),landingLength=2.0,verified='pending'))
+ paths.append(dict(id=ident,category=category,points=pts));return pts
+main=[]
+for i,(a,b) in enumerate(zip(hubs,hubs[1:])):
+ ps=leg(a,b,f'MAIN_{i+1:02}','safe',(-1 if i%2 else 1)*9);main+=ps[1:] if main else ps
+leg(hubs[2],hubs[4],'RISK_01','risk',-14)
+leg(hubs[7],hubs[9],'RISK_02','risk',13)
+# Observation-driven local bypass; fewer walking metres, still several difficult jumps.
+a=main[len(main)//2];b=main[min(len(main)-1,len(main)//2+5)]
+leg(a,b,'HIDDEN_01','shortcut',-6)
+d1=leg(hubs[2],[60,162,-5],'DEAD_01','dead',-5)
+leg(d1[2],[42,d1[2][1]+3.5,14],'DEAD_01B','dead',4)
+leg(hubs[6],[100,194,4],'DEAD_02','dead',10)
+leg(hubs[10],[124,225,-60],'DEAD_03','dead',-5)
+for e in edges:
+ if e['id']=='RISK_02_12':e['kind']='jump';e['note']='Shared merge onto MAIN_09, not a dash-only gap.'
+ if e['id'] in ['MAIN_11_02','RISK_02_07']:e['takeoffOffset']=.85;e['airTurnRequired']=True
+plan=dict(version=1,title='S3 Candy Spatial Maze / Graybox proposal',entry=hubs[0],exit=hubs[-1],hubs=hubs,paths=paths,edges=edges,main=main,notes=['Prototype only; no production-art approval','No recovery-only structures','Main mandatory descents: 177→169m and 199→192m','Coordinates are world metres. Platform upper surfaces; no player performance changes.'])
+(O/'Plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),encoding='utf8')
+print('paths',len(paths),'edges',len(edges),'main points',len(main),'extent',[[min(p[k] for r in paths for p in r['points']),max(p[k] for r in paths for p in r['points'])] for k in range(3)])

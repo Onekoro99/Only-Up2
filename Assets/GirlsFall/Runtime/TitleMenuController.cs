@@ -74,7 +74,7 @@ namespace GirlsFall
             foreach (Button button in new[] { continueButton, newGameButton, optionsButton, quitButton }) button.interactable = false;
             statusText.text = "読み込み中…";
             AsyncOperation load = null;
-            try { load = SceneManager.LoadSceneAsync(GameSession.GameplayScene); }
+            try { load = SceneManager.LoadSceneAsync(GameSession.PendingState != null && GameSession.PendingState.sceneName == GameSession.CandyCliffScene ? GameSession.CandyCliffScene : GameSession.GameplayScene); }
             catch (Exception) { }
             if (load == null)
             {

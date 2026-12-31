@@ -142136,7 +142136,7 @@ Animator:
   m_GameObject: {fileID: 608242269}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 71321f6f9fbf7264d881bb636fd0ba33, type: 2}
+  m_Controller: {fileID: 9100000, guid: cae561d2f3da2c2418aa800d85aebec3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -208773,6 +208773,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 891868234}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 49cba8482345fe64babf572a724fa672,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891868236}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 49cba8482345fe64babf572a724fa672,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 891868235}
   m_SourcePrefab: {fileID: 100100000, guid: 49cba8482345fe64babf572a724fa672, type: 3}
 --- !u!4 &891868229 stripped
 Transform:
@@ -208856,6 +208864,51 @@ MonoBehaviour:
   airborneSaveInterval: 0.15
   stage: 1
   goal: {fileID: 1746375656}
+--- !u!114 &891868235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608242269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b1ef826fef9c5048bf1104445e3ebee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnlyUpPrototype.LedgeClimbPose
+  handAlignment: 1
+--- !u!114 &891868236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608242269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 815bbf3aa083aa74e85d1a0d1a8fdb52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OnlyUpPrototype.LedgeClimbController
+  enableAutoLedgeClimb: 1
+  ledgeDetectionDistance: 0.55
+  ledgeGrabMinHeight: 1.35
+  ledgeGrabMaxHeight: 2.1
+  ledgeClimbDuration: 0.65
+  ledgeForwardOffset: 0.45
+  ledgeTopOffset: 0.1
+  minimumPlatformWidth: 0.7
+  maxClimbableSlope: 40
+  showDebugGizmos: 1
+  wallClearance: 0.08
+  handHeight: 1.45
+  handSpacing: 0.36
+  forwardAgreement: 0.65
+  jumpIntentSeconds: 0.85
+  maxGrabFallSpeed: 4
+  regrabDelay: 0.25
+  surfaceMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &891926718
 GameObject:
   m_ObjectHideFlags: 0

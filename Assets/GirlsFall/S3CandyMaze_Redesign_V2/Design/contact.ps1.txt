@@ -1,0 +1,26 @@
+Add-Type -AssemblyName System.Drawing
+$basePath=Join-Path (Get-Location) 'outputs/s3-maze-v2'
+function New-ContactSheet([string[]]$files,[string]$name,[int]$columns,[int]$tileWidth,[int]$tileHeight) {
+ $rows=[int][Math]::Ceiling($files.Count/$columns)
+ $canvas=[Drawing.Bitmap]::new($columns*$tileWidth,$rows*$tileHeight)
+ $graphics=[Drawing.Graphics]::FromImage($canvas)
+ $graphics.Clear([Drawing.Color]::FromArgb(247,240,249))
+ $graphics.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+ $font=[Drawing.Font]::new('Meiryo',11)
+ for($i=0;$i -lt $files.Count;$i++) {
+  $inputImage=[Drawing.Bitmap]::new((Join-Path $basePath $files[$i]))
+  $x=($i%$columns)*$tileWidth;$y=[Math]::Floor($i/$columns)*$tileHeight
+  $targetHeight=$tileHeight-30;$scale=[Math]::Min($tileWidth/$inputImage.Width,$targetHeight/$inputImage.Height)
+  $width=[int]($inputImage.Width*$scale);$height=[int]($inputImage.Height*$scale)
+  $graphics.DrawImage($inputImage,[int]($x+($tileWidth-$width)/2),[int]$y,$width,$height)
+  $graphics.DrawString([IO.Path]::GetFileNameWithoutExtension($files[$i]),$font,[Drawing.Brushes]::DarkSlateGray,[single]($x+8),[single]($y+$targetHeight+3))
+  $inputImage.Dispose()
+ }
+ $canvas.Save((Join-Path $basePath $name),[Drawing.Imaging.ImageFormat]::Png)
+ $font.Dispose();$graphics.Dispose();$canvas.Dispose()
+}
+$photos=Get-ChildItem (Join-Path $basePath 'PlayerViews/Player_*.png') | Sort-Object Name | ForEach-Object {'PlayerViews/'+$_.Name}
+New-ContactSheet $photos 'PlayerViews_Contact.png' 3 640 322
+New-ContactSheet @('Before_3D.png','After_3D.png','Before_Side.png','After_Side.png') 'BeforeAfter_Contact.png' 2 900 705
+New-ContactSheet @('05_Front_Altitude.png','06_Back_Altitude.png','07_Left_Altitude.png','08_Right_Altitude.png') 'Sides_Contact.png' 2 900 705
+New-ContactSheet @('01_3D_Front.png','02_3D_Back.png','03_3D_Left.png','04_3D_Right.png') 'Overview_Contact.png' 2 900 705

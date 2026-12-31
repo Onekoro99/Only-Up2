@@ -35,7 +35,7 @@ namespace OnlyUpPrototype
         public event Action<FallReport> FallCompleted;
 
         private void Awake() { motor = GetComponent<PrototypePlayerMotor>(); ResetTracking(); }
-        private void Update() { Sample(motor.IsGrounded, motor.VerticalSpeed); }
+        private void Update() { if (!motor.IsLedgeClimbing && !motor.IsExternallyDriven) Sample(motor.IsGrounded, motor.VerticalSpeed); }
         public void Sample(bool grounded, float verticalSpeed)
         {
             float height = transform.position.y;

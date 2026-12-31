@@ -19,6 +19,7 @@ public sealed class CandyMotionDriver:MonoBehaviour {
  void Update(){Tick(Time.deltaTime);}
  public void ResetTracking(){initialized=false;fallTime=0;}
  public void Tick(float dt){
+  if(motor.IsLedgeClimbing)return;
   dt=Mathf.Max(0,dt);
   bool ground=motor.IsGrounded;float vertical=motor.VerticalSpeed;
   bool teleported=initialized&&Vector3.Distance(lastPosition,transform.position)>Mathf.Max(2f,(motor.HorizontalVelocity.magnitude+Mathf.Abs(vertical))*Mathf.Max(dt,.001f)*3f);
